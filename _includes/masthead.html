@@ -21,9 +21,9 @@
           
           <!-- ================= 音乐播放器开始 ================= -->
           <li class="masthead__menu-item persist tail" style="display: flex; align-items: center;">
-            <audio id="bg-music" loop>
-              <!-- 强制使用绝对路径 -->
-              <source src="https://dehuibian.github.io/assets/Ryan-TheBeginning.mp3" type="audio/mpeg">
+            <audio id="bg-music" loop preload="auto">
+              <!-- 使用带防缓存的绝对路径 -->
+              <source src="https://dehuibian.github.io/assets/Ryan-TheBeginning.mp3?v=1" type="audio/mpeg">
             </audio>
             <a href="javascript:void(0);" id="music-toggle-btn" style="cursor: pointer; display: inline-flex; align-items: center;" title="Toggle Background Music">
               <i id="music-icon" class="fa-solid fa-volume-xmark" style="font-size: 1.1em; margin-right: 5px;"></i>
@@ -49,10 +49,19 @@
     const icon = document.getElementById('music-icon');
     let isPlaying = false;
 
-    // 设置初始音量为适中 (30%)
-    audio.volume = 0.3;
+    // 设置初始音量
+    audio.volume = 0.5; // 稍微调大一点点，确保你能听见
 
-    // 核心切换函数
+    // 强制加载音频
+    audio.load();
+
+    // 绑定音频加载事件，方便排查是不是文件根本没读到
+    audio.addEventListener('error', function(e) {
+      console.error("音频加载出错:", audio.error);
+      alert("音频加载失败！错误代码: " + (audio.error ? audio.error.code : "未知"));
+    });
+
+    // 核心播放控制函数
     function toggleMusic(e) {
       if (e) {
         e.preventDefault();
@@ -61,19 +70,21 @@
       
       if (isPlaying) {
         audio.pause();
-        icon.className = 'fa-solid fa-volume-xmark'; // 静音图标
+        icon.className = 'fa-solid fa-volume-xmark';
         isPlaying = false;
+        console.log("已暂停音乐");
       } else {
-        // 使用 Promise 捕获错误
+        // 强制唤醒并播放
         let playPromise = audio.play();
         if (playPromise !== undefined) {
           playPromise.then(() => {
-            icon.className = 'fa-solid fa-volume-high'; // 有声图标
+            icon.className = 'fa-solid fa-volume-high';
             isPlaying = true;
+            console.log("音乐播放成功！");
           }).catch(error => {
-            console.error("Playback failed:", error);
-            // 如果播放失败，弹窗提示
-            alert("音乐播放被浏览器拦截！请再次点击图标，或检查系统静音。");
+            console.error("播放请求被拦截:", error);
+            // 这里不弹 alert 了，以免打扰用户，直接打印到控制台
+            console.log("提示：浏览器可能因为用户未与页面交互而拦截了播放。请尝试点击网页任意空白处后再点图标。");
           });
         }
       }
@@ -84,19 +95,17 @@
 
     // 模拟“默认开启”：监听用户在整个页面的第一次点击或触摸
     const enableAutoplay = function(e) {
-      // 如果点的是播放按钮本身，就交给上面的监听器处理
       if (e.target === btn || btn.contains(e.target)) return; 
       
       if (!isPlaying) {
         audio.play().then(() => {
           icon.className = 'fa-solid fa-volume-high';
           isPlaying = true;
+          console.log("首次交互触发自动播放成功");
         }).catch(err => {
-          // 浏览器阻止自动播放，静默处理
-          console.log("Autoplay prevented by browser.");
+          console.log("首次交互自动播放失败:", err);
         });
       }
-      // 移除监听，确保只在第一次点击时自动播放
       document.removeEventListener('click', enableAutoplay);
       document.removeEventListener('touchstart', enableAutoplay);
     };
