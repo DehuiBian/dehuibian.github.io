@@ -63,7 +63,7 @@ author_profile: true
 
 <!-- 新增的英文注释 -->
 <div class="pixel-note">
-  <strong>Note:</strong> The original images (on the left side) are sourced from <a href="https://pixabay.com/" target="_blank">Pixabay</a>, a website that offers free, high-quality images and videos under the Pixabay License, meaning they can be used for commercial purposes without copyright concerns. If you want to obtain one picture, you can right-click on the image at the top of the image and open it in a new webpage, and then you can download it (a high resolution version); These pictures were all created by codes written by me. If you want to obtain the codes, send me an email. You are welcome!
+  <strong>Notes:</strong> The original images (on the left side) are sourced from <a href="https://pixabay.com/" target="_blank">Pixabay</a>, a website that offers free, high-quality images and videos under the Pixabay License, meaning they can be used for commercial purposes without copyright concerns. If you want to obtain one picture, you can right-click on the image at the top of the image and open it in a new webpage, and then you can download it (a high resolution version); These pictures were all created by codes written by me. If you want to obtain the codes, send me an email. You are welcome!
 </div>
 
 <div class="pixel-row">
