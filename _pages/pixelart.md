@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Pixel Art"
+title: "Dr. Dehui Bian's Pixel Art"
 permalink: /pixelart/
 author_profile: true
 ---
