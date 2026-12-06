@@ -1,48 +1,46 @@
 ---
 layout: single
-title: "Dr. Dehui Bian's Pixel Art"
+title: "Pixel Art"
 permalink: /pixelart/
 author_profile: true
 ---
 
 <style>
-  /* 1. 解除父级宽度限制，铺满页面 */
-  .page__content, .archive {
+  /* 1. 暴力解除模板的各种宽度限制，确保内容区铺满页面 */
+  .page__content,
+  .archive,
+  .wrapper,
+  .initial-content,
+  #main {
     max-width: 100% !important;
+    width: 100% !important;
   }
 
-  /* 2. 彻底清除所有表格元素的相关边框 */
-  table, thead, tbody, tr, th, td {
-    border: none !important;
-    border-collapse: collapse !important;
-    background: transparent !important;
-  }
-
-  /* 3. 自定义左右布局 */
+  /* 2. 每一行的容器，铺满整行 */
   .pixel-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px;
+    margin-bottom: 20px; /* 控制行与行之间的间距 */
     width: 100%;
     border: none !important; 
   }
 
-  /* 4. 左侧图片容器 (占 25%) */
+  /* 3. 左侧图片容器（占 30%，你可以根据需要调整） */
   .pixel-left {
-    width: 25%;
-    padding-right: 15px;
-    border: none !important;
+    width: 30%;
+    padding-right: 10px; /* 两张图中间的缝隙 */
+    box-sizing: border-box; /* 确保 padding 不会撑破宽度 */
   }
 
-  /* 5. 右侧图片容器 (占 75%) */
+  /* 4. 右侧图片容器（占 70%） */
   .pixel-right {
-    width: 75%;
-    padding-left: 15px;
-    border: none !important;
+    width: 70%;
+    padding-left: 10px;
+    box-sizing: border-box;
   }
 
-  /* 6. 确保图片本身没有边框，并自适应宽度 */
+  /* 5. 确保图片完全填满父级容器，且没有边框 */
   .pixel-row img {
     width: 100%;
     height: auto;
