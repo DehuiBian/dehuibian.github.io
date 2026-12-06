@@ -18,6 +18,18 @@
               <a href="{{ domain }}{{ link.url }}">{{ link.title }}</a>
             </li>
           {% endfor %}
+          
+          <!-- ================= 音乐播放器开始 ================= -->
+          <li class="masthead__menu-item persist tail" style="display: flex; align-items: center;">
+            <audio id="bg-music" loop>
+              <source src="{{ base_path }}/assets/Ryan-TheBeginning.mp3" type="audio/mpeg">
+            </audio>
+            <a href="javascript:void(0);" id="music-toggle-btn" style="cursor: pointer; display: inline-flex; align-items: center;" title="Toggle Background Music">
+              <i id="music-icon" class="fa-solid fa-volume-xmark" style="font-size: 1.1em; margin-right: 5px;"></i>
+            </a>
+          </li>
+          <!-- ================= 音乐播放器结束 ================= -->
+
           <li id="theme-toggle" class="masthead__menu-item persist tail">
             <a role="button" aria-labelledby="theme-icon"><i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true" title="toggle theme"></i></a>
           </li>
@@ -27,3 +39,59 @@
     </div>
   </div>
 </div>
+
+<!-- ================= 音乐控制脚本开始 ================= -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const audio = document.getElementById('bg-music');
+    const btn = document.getElementById('music-toggle-btn');
+    const icon = document.getElementById('music-icon');
+    let isPlaying = false;
+
+    // 设置初始音量为适中 (30%)
+    audio.volume = 0.3;
+
+    // 核心切换函数
+    function toggleMusic(e) {
+      if (e) e.preventDefault();
+      
+      if (isPlaying) {
+        audio.pause();
+        icon.className = 'fa-solid fa-volume-xmark'; // 静音图标
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          icon.className = 'fa-solid fa-volume-high'; // 有声图标
+          isPlaying = true;
+        }).catch(err => {
+          console.log("Playback failed:", err);
+        });
+      }
+    }
+
+    // 点击按钮控制
+    btn.addEventListener('click', toggleMusic);
+
+    // 模拟“默认开启”：监听用户在整个页面的第一次点击或触摸
+    const enableAutoplay = function(e) {
+      // 如果点的是播放按钮本身，就交给上面的监听器处理，避免重复触发
+      if (e.target === btn || btn.contains(e.target)) return; 
+      
+      if (!isPlaying) {
+        audio.play().then(() => {
+          icon.className = 'fa-solid fa-volume-high';
+          isPlaying = true;
+        }).catch(err => {
+          // 浏览器阻止自动播放，静默处理即可
+        });
+      }
+      // 移除监听，确保只在第一次点击时自动播放
+      document.removeEventListener('click', enableAutoplay);
+      document.removeEventListener('touchstart', enableAutoplay);
+    };
+
+    document.addEventListener('click', enableAutoplay);
+    document.addEventListener('touchstart', enableAutoplay);
+  });
+</script>
+<!-- ================= 音乐控制脚本结束 ================= -->
