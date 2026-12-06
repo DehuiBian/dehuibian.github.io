@@ -55,15 +55,56 @@
 /* 给音乐图标增加一点鼠标悬停的反馈效果 */
 #music-toggle-btn {
   color: inherit; /* 继承主题的字体颜色，适配深浅模式 */
-  transition: color 0.3s ease;
+  transition: all 0.3s ease; /* 平滑过渡动画 */
 }
 
 #music-toggle-btn:hover {
   color: #4a90d9; /* 鼠标悬停时变成你喜欢的浅蓝色，可根据喜好修改 */
+  transform: scale(1.2); /* 悬停时图标稍微放大一点点 */
 }
 
 /* 调整图标和播放器容器的间距，防止在窄屏幕上挤在一起 */
 .masthead__menu-item.persist.tail {
   padding-left: 5px;
   padding-right: 5px;
+}
+
+
+/* =======================================================
+   新增：让鼠标悬停更显眼的交互设计 (Hover Effects)
+   ======================================================= */
+
+/* 1. 导航栏所有链接悬停效果：产生淡阴影并微微上浮 */
+.masthead__menu a,
+.masthead__menu-item a {
+  transition: all 0.3s ease;
+  border-radius: 4px;
+  padding: 2px 6px;
+  display: inline-block; /* 确保 transform 生效 */
+}
+
+.masthead__menu a:hover,
+.masthead__menu-item a:hover {
+  background-color: rgba(74, 144, 217, 0.1); /* 非常淡的蓝色背景 */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 柔和的阴影 */
+  transform: translateY(-2px); /* 鼠标悬停时向上浮动 2 像素 */
+}
+
+/* 2. 正文内的超链接（比如你的论文 DOI 链接）悬停阴影 */
+.page__content a {
+  transition: all 0.3s ease;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.page__content a:hover {
+  background-color: rgba(74, 144, 217, 0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* 3. 鼠标指针的样式微调（可选） */
+/* 如果你想让普通文本区域默认显示标准箭头，而在可点击区域显示小手，
+   这里强制设置一下（现代浏览器默认就是这样，但加上更保险） */
+a, button, [role="button"] {
+  cursor: pointer;
 }
