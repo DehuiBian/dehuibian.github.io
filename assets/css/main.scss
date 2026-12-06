@@ -41,3 +41,29 @@
     "vendor/font-awesome/solid",
     "vendor/font-awesome/brands"
 ;
+
+/* =======================================================
+   自定义导航栏音乐播放器样式
+   ======================================================= */
+
+/* 确保导航栏左侧菜单、右侧图标和音乐播放器垂直居中对齐 */
+.masthead__menu-item {
+  display: flex;
+  align-items: center;
+}
+
+/* 给音乐图标增加一点鼠标悬停的反馈效果 */
+#music-toggle-btn {
+  color: inherit; /* 继承主题的字体颜色，适配深浅模式 */
+  transition: color 0.3s ease;
+}
+
+#music-toggle-btn:hover {
+  color: #4a90d9; /* 鼠标悬停时变成你喜欢的浅蓝色，可根据喜好修改 */
+}
+
+/* 调整图标和播放器容器的间距，防止在窄屏幕上挤在一起 */
+.masthead__menu-item.persist.tail {
+  padding-left: 5px;
+  padding-right: 5px;
+}
