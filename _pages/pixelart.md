@@ -5,37 +5,55 @@ permalink: /pixelart/
 author_profile: true
 ---
 
-<!-- 强制覆盖主题默认的宽度限制，让页面内容区变宽 -->
+<!-- 强制覆盖主题默认宽度，并彻底去除任何可能的边框 -->
 <style>
-  .page__content {
+  /* 1. 解除父级宽度限制，铺满页面 */
+  .page__content, .archive {
     max-width: 100% !important;
   }
-  .archive {
-    max-width: 100% !important;
+
+  /* 2. 彻底清除所有表格元素的相关边框（防止旧代码残留或主题干扰） */
+  table, thead, tbody, tr, th, td {
+    border: none !important;
+    border-collapse: collapse !important;
+    background: transparent !important;
   }
-  /* 针对左右比例和间距的微调 */
+
+  /* 3. 自定义左右布局 */
   .pixel-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 30px; /* 控制行间距 */
+    margin-bottom: 30px;
     width: 100%;
+    border: none !important; /* 确保行没有边框 */
   }
+
+  /* 4. 左侧图片容器 (占 25%) */
   .pixel-left {
-    width: 25%; /* 左侧占 25% */
-    padding-right: 15px; /* 左右图之间的间距 */
+    width: 25%;
+    padding-right: 15px;
+    border: none !important;
   }
+
+  /* 5. 右侧图片容器 (占 75%) */
   .pixel-right {
-    width: 75%; /* 右侧占 75% */
+    width: 75%;
     padding-left: 15px;
+    border: none !important;
   }
+
+  /* 6. 确保图片本身没有边框，并自适应宽度 */
   .pixel-row img {
     width: 100%;
     height: auto;
     display: block;
+    border: none !important;
+    box-shadow: none !important; /* 去除图片可能自带的阴影 */
   }
 </style>
 
+<!-- 以下是 8 行图片的布局 -->
 <div class="pixel-row">
   <div class="pixel-left">
     <img src="/assets/images/PixelArt2.jpg" alt="PixelArt2">
