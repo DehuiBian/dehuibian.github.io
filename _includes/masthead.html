@@ -22,7 +22,8 @@
           <!-- ================= 音乐播放器开始 ================= -->
           <li class="masthead__menu-item persist tail" style="display: flex; align-items: center;">
             <audio id="bg-music" loop>
-              <source src="{{ base_path }}/assets/Ryan-TheBeginning.mp3" type="audio/mpeg">
+              <!-- 这里已经修改为绝对路径 -->
+              <source src="https://dehuibian.github.io/assets/Ryan-TheBeginning.mp3" type="audio/mpeg">
             </audio>
             <a href="javascript:void(0);" id="music-toggle-btn" style="cursor: pointer; display: inline-flex; align-items: center;" title="Toggle Background Music">
               <i id="music-icon" class="fa-solid fa-volume-xmark" style="font-size: 1.1em; margin-right: 5px;"></i>
@@ -53,19 +54,28 @@
 
     // 核心切换函数
     function toggleMusic(e) {
-      if (e) e.preventDefault();
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation(); // 防止事件冒泡
+      }
       
       if (isPlaying) {
         audio.pause();
         icon.className = 'fa-solid fa-volume-xmark'; // 静音图标
         isPlaying = false;
       } else {
-        audio.play().then(() => {
-          icon.className = 'fa-solid fa-volume-high'; // 有声图标
-          isPlaying = true;
-        }).catch(err => {
-          console.log("Playback failed:", err);
-        });
+        // 使用 Promise 捕获错误，方便排查
+        let playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            icon.className = 'fa-solid fa-volume-high'; // 有声图标
+            isPlaying = true;
+          }).catch(err => {
+            console.error("音乐播放失败: ", err);
+            // 如果文件路径不对或网络问题，弹出提示
+            alert("音乐加载失败！请检查网络或确认音乐文件路径是否正确。");
+          });
+        }
       }
     }
 
@@ -74,7 +84,7 @@
 
     // 模拟“默认开启”：监听用户在整个页面的第一次点击或触摸
     const enableAutoplay = function(e) {
-      // 如果点的是播放按钮本身，就交给上面的监听器处理，避免重复触发
+      // 如果点的是播放按钮本身，就交给上面的监听器处理
       if (e.target === btn || btn.contains(e.target)) return; 
       
       if (!isPlaying) {
@@ -82,7 +92,7 @@
           icon.className = 'fa-solid fa-volume-high';
           isPlaying = true;
         }).catch(err => {
-          // 浏览器阻止自动播放，静默处理即可
+          // 浏览器静默阻止自动播放，不做提示
         });
       }
       // 移除监听，确保只在第一次点击时自动播放
