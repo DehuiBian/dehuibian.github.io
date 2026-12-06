@@ -26,7 +26,7 @@ author_profile: true
   align-items: center;
   justify-content: space-between;
   width: 2.2em;
-  padding-bottom: 1.6em; /* 底部留出年份的位置 */
+  padding-bottom: 1.6em;
 }
 .pub-ylabel {
   writing-mode: vertical-rl;
@@ -41,7 +41,7 @@ author_profile: true
   align-items: center;
   justify-content: space-between;
   width: 2.2em;
-  padding-bottom: 1.6em; /* 与左侧保持完全一致的底部留白，保证对称 */
+  padding-bottom: 1.6em;
 }
 .pub-ylabel-right {
   writing-mode: vertical-rl;
@@ -61,7 +61,7 @@ author_profile: true
   height: 220px;
   padding: 0 0.5em;
   border-left: 1px solid #999;
-  border-right: 1px solid #999; /* 新增右侧竖线，保证与左侧高度完全一致 */
+  border-right: 1px solid #999;
   border-bottom: 1px solid #999;
   position: relative;
   box-sizing: border-box;
@@ -108,7 +108,7 @@ author_profile: true
   width: calc(100% - 1em);
   pointer-events: none;
   z-index: 3;
-  overflow: visible; /* 允许文字溢出 */
+  overflow: visible;
 }
 .pub-citation-svg polyline {
   fill: none;
@@ -160,7 +160,6 @@ author_profile: true
 
   <div class="pub-chart-area">
     <div class="pub-chart">
-      <!-- 柱：每年发文数量，左轴 0–6 -->
       <div class="pub-bar"><span class="pub-count">2</span><div class="pub-fill" style="height:33.3%"></div><span class="pub-year">2020</span></div>
       <div class="pub-bar"><span class="pub-count">3</span><div class="pub-fill" style="height:50%"></div><span class="pub-year">2021</span></div>
       <div class="pub-bar"><span class="pub-count">5</span><div class="pub-fill" style="height:83.3%"></div><span class="pub-year">2022</span></div>
@@ -170,7 +169,6 @@ author_profile: true
       <div class="pub-bar"><span class="pub-count">4</span><div class="pub-fill" style="height:66.7%"></div><span class="pub-year">2026</span></div>
       <div class="pub-bar"><span class="pub-count">2</span><div class="pub-fill" style="height:33.3%"></div><span class="pub-year">2027</span></div>
 
-      <!-- 折线：每年被引次数（Scopus），右轴 0–140；y = 210 - (c/140)*200，整体略微下移并留出顶部空间 -->
       <svg class="pub-citation-svg" viewBox="0 0 800 220" preserveAspectRatio="none">
         <polyline points="
           50,207.14
@@ -190,13 +188,11 @@ author_profile: true
         <circle cx="550" cy="18.57" r="4"/>
         <circle cx="650" cy="77.14" r="4"/>
         <circle cx="750" cy="204.29" r="4"/>
-        <!-- 文字标注：2025年（134）因为是最高的点，把文字放在点的下方，避免被顶部截断 -->
         <text class="pub-citation-label" x="50" y="198">2</text>
         <text class="pub-citation-label" x="150" y="178">16</text>
         <text class="pub-citation-label" x="250" y="123">54</text>
         <text class="pub-citation-label" x="350" y="99">71</text>
         <text class="pub-citation-label" x="450" y="51">105</text>
-        <!-- 重点修复这里，y="32" 放到点的下方 -->
         <text class="pub-citation-label" x="550" y="32">134</text>
         <text class="pub-citation-label" x="650" y="68">93</text>
         <text class="pub-citation-label" x="750" y="195">4</text>
@@ -222,7 +218,10 @@ author_profile: true
   <li>[In Press] Gu, X., <strong>Bian, D.</strong>, Liu, B., Cheng, Z., Wang, B., Wang, W., Yan, Y., Li, C., Zheng, C., He, J., Sun, B. Tracing the Evolution of Water Management Hotspots in China (1958-2026): A Text Mining Analysis of Mainstream Newspaper Discourse. <em>Water Policy</em>.</li>
   <li>[In Press] 谷小溪, <strong>边得会</strong>, 孙波扬, 董广昊. 湖库生态清淤生态效益指标体系构建与“一湖（库）一策”关键问题探讨. <em>水利发展研究</em>.</li>
   
-  <h3>Published Papers</h3> <h4># indicates that Dehui Bian's address is Jilin Province Hydraulic Research Institute<h4>
+  <h3>Published Papers</h3>
+  <!-- 修复了这里的闭合标签，并将说明文字改为 p 标签以避免破坏标题结构 -->
+  <p style="font-size: 0.9em; color: #555; margin-top: 0.2em; margin-bottom: 1em;"><strong>Note:</strong> # indicates that Dehui Bian's address is Jilin Province Hydraulic Research Institute.</p>
+
   <li><strong>Bian, D.</strong>, Yang, X., Wu, F., Babuna, P., Luo, Y., Wang, B., Chen, Y., 2022. A three-stage hybrid model investigating regional assessment, pattern analysis and obstruction factor analysis for water resource spatial equilibrium in China. <em>Journal of Cleaner Production</em>. 331, 129940. <a href="https://doi.org/10.1016/j.jclepro.2021.129940">https://doi.org/10.1016/j.jclepro.2021.129940</a></li>
   <li><strong>Bian, D.</strong>, Yang, X., Xiang, W., Sun, B., Chen, Y., Babuna, P., Li, M., Yuan, Z., 2022. A new model to evaluate water resource spatial equilibrium based on the game theory coupling weight method and the coupling coordination degree. <em>Journal of Cleaner Production</em>. 366, 132907. <a href="https://doi.org/10.1016/j.jclepro.2022.132907">https://doi.org/10.1016/j.jclepro.2022.132907</a></li>
   <li><strong>Bian, D.</strong>, Yang, X., Lu, Y., Chen, H., Sun, B., Wu, F., Chen, Y., Xiang, W., 2023. Analysis of the spatiotemporal patterns and decoupling effects of China's water resource spatial equilibrium. <em>Environmental Research</em>. 216(3), 114719. <a href="https://doi.org/10.1016/j.envres.2022.114719">https://doi.org/10.1016/j.envres.2022.114719</a></li>
