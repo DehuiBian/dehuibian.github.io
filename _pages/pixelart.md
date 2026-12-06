@@ -54,72 +54,72 @@ author_profile: true
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt2.jpg" alt="PixelArt2">
+    <img src="/images/PixelArt2.jpg" alt="PixelArt2">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt2-0.jpg" alt="PixelArt2-0">
+    <img src="/images/PixelArt2-0.jpg" alt="PixelArt2-0">
   </div>
 </div>
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt3.jpg" alt="PixelArt3">
+    <img src="/images/PixelArt3.jpg" alt="PixelArt3">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt3-0.jpg" alt="PixelArt3-0">
+    <img src="/images/PixelArt3-0.jpg" alt="PixelArt3-0">
   </div>
 </div>
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt4.jpg" alt="PixelArt4">
+    <img src="/images/PixelArt4.jpg" alt="PixelArt4">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt4-0.jpg" alt="PixelArt4-0">
+    <img src="/images/PixelArt4-0.jpg" alt="PixelArt4-0">
   </div>
 </div>
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt5.jpg" alt="PixelArt5">
+    <img src="/images/PixelArt5.jpg" alt="PixelArt5">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt5-0.jpg" alt="PixelArt5-0">
+    <img src="/images/PixelArt5-0.jpg" alt="PixelArt5-0">
   </div>
 </div>
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt6.jpg" alt="PixelArt6">
+    <img src="/images/PixelArt6.jpg" alt="PixelArt6">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt6-0.jpg" alt="PixelArt6-0">
+    <img src="/images/PixelArt6-0.jpg" alt="PixelArt6-0">
   </div>
 </div>
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt7.jpg" alt="PixelArt7">
+    <img src="/images/PixelArt7.jpg" alt="PixelArt7">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt7-0.jpg" alt="PixelArt7-0">
+    <img src="/images/PixelArt7-0.jpg" alt="PixelArt7-0">
   </div>
 </div>
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt8.jpg" alt="PixelArt8">
+    <img src="/images/PixelArt8.jpg" alt="PixelArt8">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt8-0.jpg" alt="PixelArt8-0">
+    <img src="/images/PixelArt8-0.jpg" alt="PixelArt8-0">
   </div>
 </div>
 
 <div class="pixel-row">
   <div class="pixel-left">
-    <img src="/assets/images/PixelArt9.jpg" alt="PixelArt9">
+    <img src="/images/PixelArt9.jpg" alt="PixelArt9">
   </div>
   <div class="pixel-right">
-    <img src="/assets/images/PixelArt9-0.jpg" alt="PixelArt9-0">
+    <img src="/images/PixelArt9-0.jpg" alt="PixelArt9-0">
   </div>
 </div>
