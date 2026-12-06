@@ -1,6 +1,6 @@
 ---
 layout: single
-title: "Pixel Art"
+title: "Dr. Dehui Bian's Pixel Art"
 permalink: /pixelart/
 author_profile: true
 ---
@@ -48,7 +48,23 @@ author_profile: true
     border: none !important;
     box-shadow: none !important; 
   }
+
+  /* 6. 新增 Note 样式，使其看起来更显眼但不喧宾夺主 */
+  .pixel-note {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 25px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-left: 4px solid #4a90d9; /* 左侧加一条蓝色竖线作为点缀 */
+    border-radius: 4px;
+  }
 </style>
+
+<!-- 新增的英文注释 -->
+<div class="pixel-note">
+  <strong>Note:</strong> The original images (on the left side) are sourced from <a href="https://pixabay.com/" target="_blank">Pixabay</a>, a website that offers free, high-quality images and videos under the Pixabay License, meaning they can be used for commercial purposes without copyright concerns.
+</div>
 
 <div class="pixel-row">
   <div class="pixel-left">
