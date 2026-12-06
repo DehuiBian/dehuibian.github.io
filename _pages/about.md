@@ -1,44 +1,95 @@
 ---
 layout: archive
-author_profile: true
 title: "About Me"
+permalink: /cv/
+author_profile: true
+redirect_from:
+  - /resume
 ---
 
-Hi there! My name is **Dehui Bian**. Dehui is my given name, Bian is my family name.
+{% include base_path %}
 
-My research interests focus on the integration of **water resources management**, **hydrology**, **flood risk analysis**, **wetland ecosystems**, and **hydrological modelling** to address water-related challenges.
+## Education
 
-I graduated from the School of Environment, [Beijing Normal University](https://www.bnu.edu.cn) in October 2023 with a Ph.D. degree majoring in Environmental Science. My research topic was about **water resource spatial equilibrium**. The topic of my Ph.D. thesis is *"Measurements and Regulation Strategies of China's Urban Water Resource Spatial Equilibrium under the Background of High-Quality Development"*. You may find it at [Figshare](https://figshare.com/s/ae82d63fbe074280dfee) or [Bian-tastic Cloud](https://file-preview.lx.netease.com/onlinePreview?officePreviewType=pdf&fullFileName=%25E8%25BE%25B9%25E5%25BE%2597%25E4%25BC%259A%25E5%258D%259A%25E5%25A3%25AB%25E8%25AE%25BA%25E6%2596%2587.pdf&url=https%3A%2F%2Fedisk-cdn.office.163.com%2Fdisk%252F2026%252F06%252F24%252Fd567bf4d74ac46939de017b6e28251c3.pdf%3FSignature%3DpSSP8Wt9obrm1NQXWbq6oulMKeyEiIVDvnk1gDy8fJI%253D%26Expires%3D1782264866%26NOSAccessKeyId%3Dc13174d8c5e24f68ac17df16f7a0aab7%26download%3D%25E8%25BE%25B9%25E5%25BE%2597%25E4%25BC%259A%25E5%258D%259A%25E5%25A3%25AB%25E8%25AE%25BA%25E6%2596%2587.pdf%26filename%3D%25E8%25BE%25B9%25E5%25BE%2597%25E4%25BC%259A%25E5%258D%259A%25E5%25A3%25AB%25E8%25AE%25BA%25E6%2596%2587.pdf&fid=295a49ffb59bc5b5af5a2f264cbbc34e&product=E_DISK).
+* **Ph.D in Environmental Science**, [Beijing Normal University](https://www.bnu.edu.cn) (985), 2019.09 – 2023.10  
+  *Doctoral dissertation:* "Measurement and Regulation Strategies of Water Resource Spatial Equilibrium in Chinese Cities under the Background of High-Quality Development" (Available at [Figshare](https://figshare.com/s/ae82d63fbe074280dfee))
+* **M.S. in Environmental Science**, [Northeast Normal University](https://www.nenu.edu.cn) (211), 2014.09 – 2017.06
+* **B.S. in Environmental Science**, [Changchun University of Science and Technology](https://www.cust.edu.cn), 2009.09 – 2013.06
 
-I have published some academic papers, you may find them at my [**Scopus Profile**](https://www.scopus.com/authid/detail.uri?authorId=57217677784) or my [**Google Profile**](https://scholar.google.com/citations?user=jgljlHoAAAAJ&hl=en&oi=ao).
+## Work Experience
 
-I am currently working at **Jilin Province Hydraulic Research Institute** **[吉林省水利科学研究院]**, which belongs to [Jilin Provincial Department of Water Resources](https://slt.jl.gov.cn). The working environment is good, and my colleagues are very kind and friendly to me.
+* **Research Scientist (Water Environment and Water Resources Governance)**  
+  Jilin Province Hydraulic Research Institute, 2026.02 – Present
+* **Publishing Specialist**  
+  MDPI (Sustainability Journal, IF: 3.3), 2025.02 – 2026.01  
+  *Responsibilities: Manuscript handling, special issue management, data analysis for journal development, and other tasks assigned by the Publisher.*
+* **Policy Assistant (Intern)**  
+  Development Research Center of the Ministry of Water Resources, 2021.08 – 2022.12 (during Ph.D.)  
+  *Responsibilities: Material collection and report drafting on water ecological space control and water resource fee collection.*
+* **Environmental Consultant**  
+  China Kunlun Engineering Co., Ltd. Jilin Branch, 2018.05 – 2019.09  
+  *Responsibilities: Full-process environmental stewardship for PetroChina subsidiaries, including EIA, risk assessment, and pollutant discharge permit applications.*
+* **Research Assistant**  
+  Beijing Normal University, School of Environment, 2017.06 – 2018.04  
+  *Responsibilities: Data acquisition, document organization, reimbursement, and other lab support.*
 
-In my spare time, I enjoy developing automated softwares, getting close to nature, and I also like doing [pixel art creation](https://www.bilibili.com/video/BV1yFFFzpEeV/?spm_id_from=333.1387.homepage.video_card.click&vd_source=4595e507882d4d13deb3445101e60309). The painting below, is the one I redraw myself by using VBA language. Not bad, huh?
+## Skills
 
-<div style="text-align:left; margin:1.5rem 0 2rem;">
-  <img src="/images/PixelArt1.jpg" alt="Pixel art by Dehui Bian" style="max-width:100%; height:auto; border-radius:6px;">
-  <div style="font-size:0.85rem; color:#777; margin-top:0.5rem;">The Starry Night by Vincent van Gogh, is not subject to any copyright dispute and is free to be reused and adapted, it is a public-domain work right now. Vincent van Gogh passed away in 1890, and the copyright protection for his works expired long ago.</div>
-</div>
+* **Languages**: English (CET-6, IELTS 6.0); Chinese (Mandarin)
+* **Programming**: VBA, Java/HTML, Matlab
+* **Software**: ArcGIS, CAD; SPSS, SAS; Simlab, Citespace; Adobe Illustrator, Tableau, Origin; MIDACO
+* **Web Development**: Full-process website deployment and management (server configuration, performance optimization, security strategies including firewall, vulnerability scanning, access control)
 
-I am also an **Editorial Board Member** of:
+## Academic Services & Leadership
 
-- [*Sustainable Water Resources Management*](https://link.springer.com/journal/40899) (IF: 2.1) — Springer
-- [*Water Practice & Technology*](https://iwaponline.com/wpt) (IF: 1.8) — IWA Publishing
-- [*Global Environmental Change Advances*](https://www.sciencedirect.com/journal/global-environmental-change-advances) (CiteScore: 1.9) — Elsevier
-- [*Discover Water*](https://link.springer.com/journal/43832) — Springer
+* **Editorial Board Member**  
+  *Sustainable Water Resources Management* (IF: 2.1), *Water Practice & Technology* (IF: 1.8), *Global Environmental Change Advances*, *Discover Water*
+* **Peer Reviewer** for 15 journals (including 10 CAS Q1 journals) such as *The Innovation* (IF: 25.7), *Sustainable Cities and Society* (IF: 12.0), *Environmental Impact Assessment Review* (IF: 11.2), *Journal of Cleaner Production* (IF: 10.0), *Journal of Environmental Management* (IF: 8.5), etc.  
+  *Total reviews: 100+*
+* **Member of**: China Water Resources Society; China Regional Science Association
 
-Please submit your manuscripts to these scientific journals if they align with your research field.
+## Awards & Honors
 
-I previously worked full-time as a Publishing Specialist for the [*Sustainability*](https://www.mdpi.com/journal/sustainability) (IF: 4.1) journal of [MDPI](https://www.mdpi.com) company. Although I am no longer affiliated with this journal, I must say that its author services are truly outstanding. If you have relevant manuscripts, please feel free to submit them to this journal.
+* **Academic Innovation Award**, Beijing Normal University
+* **Excellent Paper Award**, Set Pair Analysis Academic Symposium
+* **First Prize**, The 3rd International Student Conference on Environment and Ecology
+* **Top Paper Award**, National Forum on River and Lake Pollution Control and Ecological Restoration (2020)
+* **Outstanding Contribution Award**, China Kunlun Engineering Co., Ltd. Jilin Branch (2018)
+* **Outstanding Volunteer**, Friends of Nature
+* **National Second Prize** (as instructor), National College Student Environmental Protection Competition
+* **CSC Scholarship** for overseas study
 
-I am a reasonable person, and I am easy-going. If you are interested in my research, outdoor activities, or pixel art, do not hesitate to contact me.
+## Selected Research Projects
 
-> Recently, I have to say, I need a research fund so badly that my empty bank account just started writing its own funding proposal. 😄
+* **National Natural Science Foundation of China** (2021.12 – 2023.10) – Intelligent evaluation and regulation of water resources carrying capacity for regional human settlement suitability. *Role: Project Key Player*
+* **National Natural Science Foundation of China** (2019.09 – 2020.12) – Intelligent optimization and adaptive regulation of plant retention systems. *Role: Project Key Player*
+* **National Key R&D Program of China** (2019.09 – 2021.12) – Ecological carrying capacity and security assessment technology for human settlements. *Role: Project Key Player*
+* **National Key R&D Program of China** (2019.09 – 2020.07) – Dynamic prediction and regulation of water resources carrying capacity in Jilin Province. *Role: Project Key Player*
 
-**Email:** [dehui@mail.bnu.edu.cn](mailto:dehui@mail.bnu.edu.cn) / [201931180020@mail.bnu.edu.cn](mailto:201931180020@mail.bnu.edu.cn)  
-**Tel:** +86 135-9648-7890 (Please do not call me unless it is really necessary — because I check my mailbox every day!)
+## Conference Presentations
 
-<div style="text-align:center; color:#666; margin:3rem 0 2rem; font-size:0.95rem;">
-  🟢 Status: Reading Papers, Writing Papers, Waiting for Reviewers' Comments, Applying Fund
+* National Forum on River and Lake Pollution Control and Ecological Restoration (Chengdu, Nov 2020) – **Top Paper Award**
+* The 3rd International Student Conference on Environment and Ecology (Beijing, Dec 2020) – **First Prize**
+* National Symposium on Set Pair Analysis (Zhuji, Zhejiang, Oct 2019) – **First Prize**
+* ELSEVIER Editors Summit 2024 (Beijing, Apr 2024) – Attendee
+* The 3rd Asia International Water Week (Beijing, Sep 2024) – Attendee
+* The 1st Yuyuantan Research Integrity Symposium (Beijing, Sep 2024) – Attendee
+
+## International Experience
+
+* **CSC Scholarship** – Exchange study at Siberia Federal University, Russia (Oct 2016 – Feb 2017)
+
+## Software Copyright
+
+* **Ex-CCD Coupling Coordination Degree Calculation Tool** (Bian, D., Liu, R., Qi, Y., Liu, S., Zhang, R.) – Registration No. 14755153 (2025)
+* *There are other 10+ Software Copyrights approved by the China Copyright Protection Center. <a href="https://www.ccopyright.com.cn">https://www.ccopyright.com.cn</a>*
+
+## Self Evaluation
+
+* **Fast learner** – Self-taught and proficient in VBA, Matlab, HTML, SPSS, ArcGIS, [MIDACO](https://midaco-solver.com), etc.
+* **Knowledge sharing** – Independently recorded BP neural network course videos posted on [Bilibili](https://space.bilibili.com/440151966?spm_id_from=333.1007.0.0) (nearly 100,000 views)
+* **Team player** – Recognized as Outstanding Contribution Award for teamwork
+
+<div style="text-align:center; margin:3rem 0 2rem;">
+  <a href="#" style="color:#6b8e23; text-decoration:none; font-size:0.95rem;">↑ Back to Top</a>
 </div>
