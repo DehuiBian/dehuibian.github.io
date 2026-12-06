@@ -23,7 +23,7 @@
           <li class="masthead__menu-item persist tail" style="display: flex; align-items: center;">
             <!-- 使用绝对路径，加上版本号防止缓存 -->
             <audio id="bg-music" loop preload="auto">
-              <source src="https://dehuibian.github.io/assets/Ryan-TheBeginning.mp3?v=5" type="audio/mpeg">
+              <source src="https://dehuibian.github.io/assets/Ryan-TheBeginning.mp3?v=6" type="audio/mpeg">
             </audio>
             <button id="music-toggle-btn" style="background: none; border: none; cursor: pointer; padding: 0 10px; color: inherit; display: flex; align-items: center; font-size: inherit;" title="Toggle Background Music">
               <i id="music-icon" class="fa-solid fa-volume-xmark" style="font-size: 1.1em;"></i>
@@ -49,70 +49,59 @@
     var icon = document.getElementById('music-icon');
     var isPlaying = false;
 
-    // 设置音量 50%
-    audio.volume = 0.5;
-
-    // 捕获播放异常
-    function handlePlayError(error) {
-      console.error("播放出错:", error);
-      if (error.name === "NotAllowedError") {
-        alert("浏览器拦截了自动播放！请再次点击喇叭图标。");
-      } else if (error.name === "NotSupportedError") {
-        alert("您的浏览器不支持播放该音频格式，或者文件读取失败。");
-      } else {
-        alert("音乐正在加载中，请稍候再点一次。");
-      }
-      icon.className = 'fa-solid fa-volume-xmark'; // 恢复静音图标
-      isPlaying = false;
+    if (audio) {
+      // 设置音量 30%
+      audio.volume = 0.3;
+      
+      // 强制浏览器开始下载音频文件
+      audio.load(); 
+      
+      // 监听音频播放出错，并在控制台打印具体原因
+      audio.addEventListener('error', function(e) {
+        console.error("【音频错误】文件加载或解码失败，错误码: ", audio.error);
+      });
     }
 
-    // 点击按钮的交互
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      
-      if (isPlaying) {
-        // 暂停
-        audio.pause();
-        icon.className = 'fa-solid fa-volume-xmark';
-        isPlaying = false;
-      } else {
-        // 播放
-        // 先把图标变成转圈圈（假设你的模板里有 fa-spinner）
-        icon.className = 'fa-solid fa-spinner fa-spin'; 
+    if (btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
         
-        var playPromise = audio.play();
-        if (playPromise !== undefined) {
-          playPromise.then(function() {
-            // 播放成功
-            icon.className = 'fa-solid fa-volume-high';
-            isPlaying = true;
-          }).catch(function(error) {
-            // 播放失败
-            handlePlayError(error);
-          });
+        if (isPlaying) {
+          audio.pause();
+          icon.className = 'fa-solid fa-volume-xmark';
+          isPlaying = false;
+        } else {
+          // 准备播放，先把图标变成转圈圈
+          icon.className = 'fa-solid fa-spinner fa-spin'; 
+          
+          var playPromise = audio.play();
+          
+          if (playPromise !== undefined) {
+            playPromise.then(function() {
+              // 播放成功
+              icon.className = 'fa-solid fa-volume-high';
+              isPlaying = true;
+            }).catch(function(error) {
+              // 播放失败
+              icon.className = 'fa-solid fa-volume-xmark'; // 恢复静音图标
+              console.log("播放被拦截，尝试诊断...");
+              
+              if (error.name === "NotSupportedError") {
+                console.error("错误：浏览器不支持该音频格式，或文件路径不对。");
+                alert("音频文件读取失败，可能是文件损坏或格式不被浏览器支持。");
+              } else if (error.name === "NotAllowedError") {
+                console.error("错误：被浏览器自动播放策略拦截。");
+                alert("浏览器拦截了播放，请再次点击图标。");
+              } else {
+                console.error("未知错误: ", error);
+                alert("音乐加载失败，请检查网络连接。");
+              }
+            });
+          }
         }
-      }
-    });
-
-    // 首次点击网页任意处尝试自动播放
-    var enableAutoplay = function(e) {
-      if (e.target === btn || btn.contains(e.target)) return; 
-      
-      if (!isPlaying) {
-        audio.play().then(function() {
-          icon.className = 'fa-solid fa-volume-high';
-          isPlaying = true;
-        }).catch(function(err) {
-          // 被拦截了，不理会
-        });
-      }
-      document.removeEventListener('click', enableAutoplay);
-      document.removeEventListener('touchstart', enableAutoplay);
-    };
-
-    document.addEventListener('click', enableAutoplay);
-    document.addEventListener('touchstart', enableAutoplay);
+      });
+    }
   });
 </script>
 <!-- ================= 音乐控制脚本结束 ================= -->
