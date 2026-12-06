@@ -5,14 +5,13 @@ permalink: /pixelart/
 author_profile: true
 ---
 
-<!-- 强制覆盖主题默认宽度，并彻底去除任何可能的边框 -->
 <style>
   /* 1. 解除父级宽度限制，铺满页面 */
   .page__content, .archive {
     max-width: 100% !important;
   }
 
-  /* 2. 彻底清除所有表格元素的相关边框（防止旧代码残留或主题干扰） */
+  /* 2. 彻底清除所有表格元素的相关边框 */
   table, thead, tbody, tr, th, td {
     border: none !important;
     border-collapse: collapse !important;
@@ -26,7 +25,7 @@ author_profile: true
     align-items: center;
     margin-bottom: 30px;
     width: 100%;
-    border: none !important; /* 确保行没有边框 */
+    border: none !important; 
   }
 
   /* 4. 左侧图片容器 (占 25%) */
@@ -49,11 +48,10 @@ author_profile: true
     height: auto;
     display: block;
     border: none !important;
-    box-shadow: none !important; /* 去除图片可能自带的阴影 */
+    box-shadow: none !important; 
   }
 </style>
 
-<!-- 以下是 8 行图片的布局 -->
 <div class="pixel-row">
   <div class="pixel-left">
     <img src="/assets/images/PixelArt2.jpg" alt="PixelArt2">
