@@ -21,15 +21,15 @@
           
           <!-- ================= 音乐播放器开始 ================= -->
           <li class="masthead__menu-item persist tail" style="display: flex; align-items: center;">
-            <!-- preload="auto" 强制网页加载时就把歌下载好 -->
+            <!-- preload="auto" 让网页预先加载，loop 单曲循环 -->
             <audio id="bg-music" loop preload="auto">
-              <!-- 加上 ?v=2 强制浏览器绕过缓存重新下载 -->
-              <source src="https://dehuibian.github.io/assets/Ryan-TheBeginning.mp3?v=2" type="audio/mpeg">
-              您的浏览器不支持音频播放。
+              <!-- 加绝对路径和版本号，彻底解决缓存问题 -->
+              <source src="https://dehuibian.github.io/assets/Ryan-TheBeginning.mp3?v=4" type="audio/mpeg">
             </audio>
-            <a href="javascript:void(0);" id="music-toggle-btn" style="cursor: pointer; display: inline-flex; align-items: center;" title="Toggle Background Music">
-              <i id="music-icon" class="fa-solid fa-volume-xmark" style="font-size: 1.1em; margin-right: 5px;"></i>
-            </a>
+            <!-- 把 a 标签换成 button，更容易触发浏览器的真实点击权限 -->
+            <button id="music-toggle-btn" style="background: none; border: none; cursor: pointer; padding: 0 10px; color: inherit; display: flex; align-items: center; font-size: inherit;" title="Toggle Background Music">
+              <i id="music-icon" class="fa-solid fa-volume-xmark" style="font-size: 1.1em;"></i>
+            </button>
           </li>
           <!-- ================= 音乐播放器结束 ================= -->
 
@@ -45,54 +45,65 @@
 
 <!-- ================= 音乐控制脚本开始 ================= -->
 <script>
-  // 使用 window.onload 确保所有 HTML 元素（包括音频标签）都加载完毕后，再执行脚本
-  window.onload = function() {
+  document.addEventListener("DOMContentLoaded", function() {
     var audio = document.getElementById('bg-music');
     var btn = document.getElementById('music-toggle-btn');
     var icon = document.getElementById('music-icon');
     var isPlaying = false;
 
-    // 强制设置音量为 50%
+    // 设置音量 50%
     audio.volume = 0.5;
 
-    // 提前监听音频的错误，如果是文件找不到，这里会打印出来
-    audio.addEventListener('error', function() {
-      console.error("【严重错误】音频文件加载失败！请确认文件确实在 assets 文件夹中。");
+    // 定义播放/暂停逻辑
+    function playAudio() {
+      audio.play().then(function() {
+        icon.className = 'fa-solid fa-volume-high'; // 变成有声图标
+        isPlaying = true;
+      }).catch(function(error) {
+        console.error("播放失败:", error);
+        // 如果浏览器拦截，弹窗提示用户再点一次
+        alert("音乐加载/播放被浏览器拦截。请再次点击喇叭图标，或检查网络和系统音量。");
+      });
+    }
+
+    function pauseAudio() {
+      audio.pause();
+      icon.className = 'fa-solid fa-volume-xmark'; // 变成静音图标
+      isPlaying = false;
+    }
+
+    // 图标点击事件（这是最真实的用户交互，浏览器不会拦截）
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation(); // 阻止事件冒泡，防止触发底下的全局点击
+      
+      if (isPlaying) {
+        pauseAudio();
+      } else {
+        playAudio();
+      }
     });
 
-    // 核心点击逻辑
-    if (btn) {
-      btn.onclick = function(e) {
-        // 阻止默认行为和冒泡
-        if (e) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-        
-        // 记录点击日志，方便你在控制台查看
-        console.log("按钮被点击了！当前 isPlaying: ", isPlaying);
+    // 全局点击自动播放功能（首次点击页面任意地方时尝试播放）
+    var enableAutoplay = function(e) {
+      // 如果点的是按钮本身，就不触发这个全局逻辑
+      if (e.target === btn || btn.contains(e.target)) return; 
+      
+      if (!isPlaying) {
+        audio.play().then(function() {
+          icon.className = 'fa-solid fa-volume-high';
+          isPlaying = true;
+        }).catch(function(err) {
+          // 全局点击没成功，静默处理即可
+        });
+      }
+      // 移除监听，只执行一次
+      document.removeEventListener('click', enableAutoplay);
+      document.removeEventListener('touchstart', enableAutoplay);
+    };
 
-        if (isPlaying) {
-          audio.pause();
-          icon.className = 'fa-solid fa-volume-xmark';
-          isPlaying = false;
-        } else {
-          // 强制尝试播放
-          audio.play().then(function() {
-            // 播放成功
-            icon.className = 'fa-solid fa-volume-high';
-            isPlaying = true;
-            console.log("播放成功！");
-          }).catch(function(error) {
-            // 播放失败（一般是被浏览器拦截了）
-            console.error("播放被拦截: ", error);
-            alert("浏览器拦截了播放。请再次点击，或者确认您的电脑没有静音。");
-          });
-        }
-      };
-    } else {
-      console.error("【严重错误】没有找到音乐按钮元素！");
-    }
-  };
+    document.addEventListener('click', enableAutoplay);
+    document.addEventListener('touchstart', enableAutoplay);
+  });
 </script>
 <!-- ================= 音乐控制脚本结束 ================= -->
