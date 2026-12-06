@@ -5,7 +5,7 @@ permalink: /pixelart/
 author_profile: true
 ---
 
-<table style="width: 100%; border-collapse: collapse; text-align: center;">
+<table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 20px;">
   <tr>
     <td style="width: 25%; padding: 10px; vertical-align: middle;">
       <img src="/assets/images/PixelArt2.jpg" alt="PixelArt2" style="width: 100%; height: auto;">
