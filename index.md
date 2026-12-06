@@ -1,7 +1,6 @@
 ---
-layout: single
+layout: archive
 author_profile: true
-permalink: /
 title: "About Me"
 ---
 
