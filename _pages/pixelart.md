@@ -1,47 +1,36 @@
 ---
-layout: single
+layout: archive
 title: "Dr. Dehui Bian's Pixel Art"
 permalink: /pixelart/
 author_profile: true
 ---
 
 <style>
-  /* 1. 暴力解除右侧正文区的宽度限制，让它撑满可用空间 */
-  .page__content {
-    max-width: 100% !important;
-    width: 100% !important;
-  }
-  
-  /* 解除内部可能的包裹限制 */
-  .page {
-    max-width: 100% !important;
-  }
-
-  /* 2. 每一行的容器，确保占满右侧 100% 宽度 */
+  /* 1. 每一行的容器，铺满整行 */
   .pixel-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 20px; /* 控制行与行之间的间距 */
     width: 100%;
     border: none !important; 
   }
 
-  /* 3. 左侧原图容器（占 30%） */
+  /* 2. 左侧图片容器（占 30%，你可以根据需要调整） */
   .pixel-left {
     width: 30%;
-    padding-right: 10px;
-    box-sizing: border-box;
+    padding-right: 10px; /* 两张图中间的缝隙 */
+    box-sizing: border-box; /* 确保 padding 不会撑破宽度 */
   }
 
-  /* 4. 右侧像素图容器（占 70%） */
+  /* 3. 右侧图片容器（占 70%） */
   .pixel-right {
     width: 70%;
     padding-left: 10px;
     box-sizing: border-box;
   }
 
-  /* 5. 确保图片完全填满父级容器，且没有边框 */
+  /* 4. 确保图片完全填满父级容器，且没有边框 */
   .pixel-row img {
     width: 100%;
     height: auto;
@@ -50,14 +39,14 @@ author_profile: true
     box-shadow: none !important; 
   }
 
-  /* 6. Note 样式 */
+  /* 5. Note 样式 */
   .pixel-note {
     font-size: 0.9em;
     color: #555;
     margin-bottom: 25px;
     padding: 10px;
     background-color: #f8f9fa;
-    border-left: 4px solid #4a90d9;
+    border-left: 4px solid #4a90d9; /* 左侧加一条蓝色竖线作为点缀 */
     border-radius: 4px;
   }
 </style>
