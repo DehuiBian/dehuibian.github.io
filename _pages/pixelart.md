@@ -49,6 +49,17 @@ author_profile: true
     border-left: 4px solid #4a90d9; /* 左侧加一条蓝色竖线作为点缀 */
     border-radius: 4px;
   }
+  
+  /* 6. 底部提示语与分割线样式 */
+  .pixel-bottom-note {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee; /* 加一条浅色分割线 */
+    font-size: 0.95em;
+    color: #333;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
 </style>
 
 <!-- 英文注释 -->
@@ -56,6 +67,7 @@ author_profile: true
   <strong>Notes:</strong> The original images (on the left side) are sourced from <a href="https://pixabay.com/" target="_blank">Pixabay</a>, a website that offers free, high-quality images and videos under the Pixabay License, meaning they can be used for commercial purposes without copyright concerns. If you want to obtain one image, you can right-click on the image at the top of the image and open it in a new webpage, and then you can download it (a high resolution version); These images were all created by program codes written by me. With the help of these program codes, pixelation can be quickly applied to any image. If you want to obtain the codes, send me an email. You are welcome!
 </div>
 
+<!-- 图片展示区 -->
 <div class="pixel-row">
   <div class="pixel-left">
     <img src="/images/PixelArt2.jpg" alt="PixelArt2">
@@ -126,4 +138,14 @@ author_profile: true
   <div class="pixel-right">
     <img src="/images/PixelArt9-0.jpg" alt="PixelArt9-0">
   </div>
+</div>
+
+<!-- 底部润色后的提示语 -->
+<div class="pixel-bottom-note">
+  If you are interested in creating pixel art manually, there are many excellent online platforms available for you to explore, such as <a href="https://www.pixilart.com" target="_blank">Pixilart</a> and <a href="https://novaboard.app" target="_blank">NovaBoard</a>.
+</div>
+
+<!-- 返回顶部按钮 -->
+<div style="text-align:center; margin:3rem 0 2rem;">
+  <a href="#" style="color:#6b8e23; text-decoration:none; font-size:0.95rem;">↑ Back to Top</a>
 </div>
