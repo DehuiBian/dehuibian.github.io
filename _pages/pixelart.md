@@ -1,3 +1,10 @@
+---
+layout: single
+title: "Pixel Art"
+permalink: /pixelart/
+author_profile: true
+---
+
 <table>
   <tr>
     <td><img src="/assets/images/图1.jpg" alt="图1描述"></td>
