@@ -167,7 +167,7 @@ author_profile: true
   <br><br>
   In fact, these images could be drawn even more precisely. For instance, using a larger number of cells in Excel (such as several hundred thousand) to create a pixel image, but this would result in almost no visual difference from the original image.
   <br><br>
-  If you want to apply this pixelation effect to your image, please feel free to send your image to me via email. It would be best if the image does not have any copyright issues. Because we can not violate someone else's copyright.
+  If you want to apply this pixelation effect to your image, please feel free to send your image to me via email (dehui@mail.bnu.edu.cn). It would be best if the image does not have any copyright issues. Because we can not violate someone else's copyright.
 </div>
 
 <!-- 底部润色后的提示语 -->
