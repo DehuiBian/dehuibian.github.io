@@ -82,7 +82,7 @@ author_profile: true
 
 <!-- 英文注释 -->
 <div class="pixel-note">
-  <strong>Notes:</strong> The original images (on the left side) are sourced from <a href="https://pixabay.com/" target="_blank">Pixabay</a>, a website that offers free, high-quality images and videos under the Pixabay License, meaning they can be used for commercial purposes without copyright concerns. If you want to obtain one image, you can right-click on the image at the top of the image and open it in a new webpage, and then you can download it (a high resolution version); These images were all created by program codes written by me. With the help of these program codes, pixelation can be quickly applied to any image. If you want to obtain the codes, send me an email. You are welcome!
+  The original images (on the left side) are sourced from <a href="https://pixabay.com/" target="_blank">Pixabay</a>, a website that offers free, high-quality images and videos under the Pixabay License, meaning they can be used for commercial purposes without copyright concerns. If you want to obtain one image, you can right-click on the image at the top of the image and open it in a new webpage, and then you can download it (a high resolution version); These images were all created by program codes written by me. With the help of these program codes, pixelation can be quickly applied to any image. If you want to obtain the codes, send me an email. You are welcome!
 </div>
 
 <!-- 图片展示区 -->
