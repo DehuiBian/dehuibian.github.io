@@ -153,8 +153,7 @@ author_profile: true
 
 <!-- 新增：云盘下载提示 -->
 <div class="pixel-download-note">
-  <strong>Download Note:</strong> The underlying data and high-resolution versions of the images above can be downloaded via the following link: <a href="https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop" target="_blank">https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop</a> <br>
-  (Copy the content and open the China Mobile Cloud app for easier operation.)
+  <strong>Download Note:</strong> The underlying data and high-resolution versions of the images above can be downloaded via the following link: <a href="Download Link" target="_blank">https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop</a> <br>
 </div>
 
 <!-- 底部润色后的提示语 -->
