@@ -60,6 +60,17 @@ author_profile: true
     text-align: center;
     margin-bottom: 2rem;
   }
+
+  /* 7. 新增：下载提示样式 */
+  .pixel-download-note {
+    margin-top: 40px;
+    padding: 15px;
+    background-color: #fff8e1; /* 淡淡的暖黄色背景，显眼但不刺眼 */
+    border-left: 4px solid #ffb300; /* 左侧加一条橙色竖线 */
+    border-radius: 4px;
+    font-size: 0.9em;
+    color: #555;
+  }
 </style>
 
 <!-- 英文注释 -->
@@ -138,6 +149,12 @@ author_profile: true
   <div class="pixel-right">
     <img src="/images/PixelArt9-0.jpg" alt="PixelArt9-0">
   </div>
+</div>
+
+<!-- 新增：云盘下载提示 -->
+<div class="pixel-download-note">
+  <strong>Download Note:</strong> The underlying data and high-resolution versions of the images above can be downloaded via the following link: <a href="https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop" target="_blank">https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop</a> <br>
+  (Copy the content and open the China Mobile Cloud app for easier operation.)
 </div>
 
 <!-- 底部润色后的提示语 -->
