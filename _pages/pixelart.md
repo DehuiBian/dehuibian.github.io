@@ -161,9 +161,7 @@ author_profile: true
 <!-- 新增：云盘下载提示 (已修复链接和排版) -->
 <div class="pixel-download-note">
   <strong>Notes:</strong> The underlying data and high-resolution versions of the images above can be downloaded via the following link: 
-  <a href="https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop" target="_blank">https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop</a> 
-  <br><br>
-  <em>(If this link cannot be opened, please copy the link and paste it into a new browser tab. Alternatively, copy the content and open the China Mobile Cloud app for easier operation.)</em>
+  <a href="https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop" target="_blank">https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop</a> <em>(If this link cannot be opened, please copy the link and paste it into a new browser tab. Alternatively, copy the content and open the China Mobile Cloud app for easier operation.)</em>
   <br><br>
   In fact, these images could be drawn even more precisely. For instance, using a larger number of cells in Excel (such as several hundred thousand) to create a pixel image, but this would result in almost no visual difference from the original image.
   <br><br>
