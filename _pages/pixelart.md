@@ -71,6 +71,13 @@ author_profile: true
     font-size: 0.9em;
     color: #555;
   }
+  
+  /* 让链接在提示框中更显眼 */
+  .pixel-download-note a {
+    color: #4a90d9;
+    text-decoration: underline;
+    word-break: break-all; /* 防止长链接撑破容器 */
+  }
 </style>
 
 <!-- 英文注释 -->
@@ -151,9 +158,14 @@ author_profile: true
   </div>
 </div>
 
-<!-- 新增：云盘下载提示 -->
+<!-- 新增：云盘下载提示 (已修复链接和排版) -->
 <div class="pixel-download-note">
-  <strong>Download Note:</strong> The underlying data and high-resolution versions of the images above can be downloaded via the following link: <a href="Download Link" target="_blank">https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop</a> <br>
+  <strong>Notes:</strong> The underlying data and high-resolution versions of the images above can be downloaded via the following link: 
+  <a href="https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop" target="_blank">https://yun.139.com/shareweb/#/w/i/2zwSfc3LrZQop</a> 
+  <br><br>
+  <em>(Directly clicking on this link might be ineffective. If it cannot open, please copy the link and paste it into a new browser tab. Alternatively, copy the content and open the China Mobile Cloud app for easier operation.)</em>
+  <br><br>
+  In fact, these images could be drawn even more precisely. For instance, using a larger number of cells in Excel (such as several hundred thousand) to create a pixel image, but this would result in almost no visual difference from the original image.
 </div>
 
 <!-- 底部润色后的提示语 -->
