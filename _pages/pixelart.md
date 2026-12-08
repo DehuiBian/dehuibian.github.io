@@ -93,6 +93,13 @@ author_profile: true
     border: none !important;
     box-shadow: none !important;
   }
+
+  /* 9. 新增：说明文字段落样式 */
+  .pixel-intro-text {
+    font-size: 0.95em;
+    color: #333;
+    margin: 20px 0;
+  }
 </style>
 
 <!-- 英文注释 -->
@@ -105,6 +112,11 @@ author_profile: true
 <div class="pixel-single">
   <img src="/images/PixelArt2-0.jpg" alt="PixelArt2-0">
 </div>
+
+<p class="pixel-intro-text">
+  All of the following pixel images were created in Excel. The specific process is similar to: 
+  <a href="https://www.bilibili.com/video/BV1yFFFzpEeV/?spm_id_from=333.1387.homepage.video_card.click&vd_source=4595e507882d4d13deb3445101e60309" target="_blank">The Starry Night by Vincent van Gogh</a>
+</p>
 
 <div class="pixel-row">
   <div class="pixel-left">
