@@ -78,6 +78,21 @@ author_profile: true
     text-decoration: underline;
     word-break: break-all; /* 防止长链接撑破容器 */
   }
+
+  /* 8. 新增：单张图片铺满整行的容器 */
+  .pixel-single {
+    width: 100%;
+    margin-bottom: 20px;
+    border: none !important;
+  }
+
+  .pixel-single img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: none !important;
+    box-shadow: none !important;
+  }
 </style>
 
 <!-- 英文注释 -->
@@ -86,13 +101,9 @@ author_profile: true
 </div>
 
 <!-- 图片展示区 -->
-<div class="pixel-row">
-  <div class="pixel-left">
-    <img src="/images/PixelArt2.jpg" alt="PixelArt2">
-  </div>
-  <div class="pixel-right">
-    <img src="/images/PixelArt2-0.jpg" alt="PixelArt2-0">
-  </div>
+<!-- 首行改为只展示 PixelArt2-0，铺满整行 -->
+<div class="pixel-single">
+  <img src="/images/PixelArt2-0.jpg" alt="PixelArt2-0">
 </div>
 
 <div class="pixel-row">
