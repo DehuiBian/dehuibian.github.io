@@ -114,7 +114,7 @@ author_profile: true
 </div>
 
 <p class="pixel-intro-text">
-  All of the following pixel images were created in Excel. The specific process is similar to: 
+  All of the following pixel images (on the right side) were created in Excel. The specific process is similar to: 
   <a href="https://www.bilibili.com/video/BV1yFFFzpEeV/?spm_id_from=333.1387.homepage.video_card.click&vd_source=4595e507882d4d13deb3445101e60309" target="_blank">The Starry Night by Vincent van Gogh</a>
 </p>
 
