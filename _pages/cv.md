@@ -61,6 +61,7 @@ redirect_from:
 
 ## Selected Research Projects
 
+* **Jilin Provincial Science and Technology Development Plan** (2027.01 – 2029.12) – Evolution analysis of water resources and regional development in Jilin Province oriented toward spatial equilibrium and future water network construction. *Role: Project Leader*
 * **National Natural Science Foundation of China** (2021.12 – 2023.10) – Intelligent evaluation and regulation of water resources carrying capacity for regional human settlement suitability. *Role: Project Key Player*
 * **National Natural Science Foundation of China** (2019.09 – 2020.12) – Intelligent optimization and adaptive regulation of plant retention systems. *Role: Project Key Player*
 * **National Key R&D Program of China** (2019.09 – 2021.12) – Ecological carrying capacity and security assessment technology for human settlements. *Role: Project Key Player*
