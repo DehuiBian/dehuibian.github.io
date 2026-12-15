@@ -19,7 +19,7 @@ redirect_from:
 ## Work Experience
 
 * **Research Scientist (Water Environment and Water Resources Governance)**  
-  Jilin Province Hydraulic Research Institute, 2026.02 – Present
+  Jilin Province Hydraulic Research Institute, 2026.01 – Present
 * **Publishing Specialist**  
   MDPI (Sustainability Journal, IF: 3.3), 2025.02 – 2026.01  
   *Responsibilities: Manuscript handling, special issue management, data analysis for journal development, and other tasks assigned by the Publisher.*
