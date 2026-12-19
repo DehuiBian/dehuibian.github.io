@@ -8,15 +8,24 @@ title: "About Me"
 <script data-goatcounter="https://dehuibian.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
-<!-- 小红心与访客统计组件样式 -->
 <style>
-.gc-top-bar {
+/* 让 About Me 标题行变成左右两端对齐的弹性布局 */
+.page__title-row {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.page__title-left {
+  display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  margin: -2.5rem 0 1.5rem 0;
-  flex-wrap: wrap;
+}
+.page__title-row h1,
+.page__title-row .page__title {
+  margin: 0 !important;
+  padding: 0 !important;
 }
 .gc-visit-widget {
   display: inline-flex;
@@ -34,7 +43,7 @@ title: "About Me"
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem 0.8rem;
+  padding: 0.28rem 0.75rem;
   background: #fff5f5;
   border: 1px solid #fecdd3;
   border-radius: 999px;
@@ -70,20 +79,19 @@ title: "About Me"
 }
 </style>
 
-<!-- 顶部右侧：About Me 标题行紧邻的访客统计与小红心 -->
-<div class="gc-top-bar">
-  <div class="gc-visit-widget">
-    <span>👀 Total Visits:</span>
-    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
-  </div>
-
+<!-- 隐藏的组件定义，稍后由 JS 挂载到 About Me 标题行 -->
+<div style="display:none;">
   <span id="heart-widget" class="heart-widget" title="Send a little red heart">
     <span class="heart-icon">❤️</span>
     <span id="heart-count" class="heart-count">--</span>
   </span>
+
+  <div class="gc-visit-widget">
+    <span>👀 Total Visits:</span>
+    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
+  </div>
 </div>
 
-<!-- 正文开始 -->
 Hi there! My name is **Dehui Bian**. Dehui is my given name, Bian is my family name.
 
 My research interests focus on the integration of **water resources management**, **hydrology**, **flood risk analysis**, **wetland ecosystems**, and **hydrological modelling** to address water-related challenges.
@@ -125,6 +133,50 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
 
 <script>
 (function () {
+  // ========== 0. 将组件挂载到 About Me 标题行 ==========
+  function mountTitleRow() {
+    var titleEl = document.querySelector(".page__title") || document.querySelector("h1.page__title") || document.querySelector("h1");
+    var heartEl = document.getElementById("heart-widget");
+    var visitEl = document.querySelector(".gc-visit-widget");
+
+    if (!titleEl || !heartEl || !visitEl) return false;
+    if (titleEl.dataset.gcMounted === "1") return true;
+
+    // 创建左右容器包裹标题行
+    var row = document.createElement("div");
+    row.className = "page__title-row";
+
+    var left = document.createElement("div");
+    left.className = "page__title-left";
+
+    var right = document.createElement("div");
+    right.className = "page__title-right";
+
+    // 插入 DOM
+    titleEl.parentNode.insertBefore(row, titleEl);
+    left.appendChild(titleEl);
+    left.appendChild(heartEl);
+    right.appendChild(visitEl);
+
+    // 取消隐藏
+    heartEl.parentNode.style.display = "";
+    heartEl.parentNode.remove();
+    row.appendChild(left);
+    row.appendChild(right);
+
+    titleEl.dataset.gcMounted = "1";
+    return true;
+  }
+
+  if (!mountTitleRow()) {
+    var mountRetry = 0;
+    var mountTimer = setInterval(function () {
+      if (mountTitleRow() || ++mountRetry > 30) {
+        clearInterval(mountTimer);
+      }
+    }, 100);
+  }
+
   // ========== 1. 渲染总访问量 ==========
   var visitorCountEl = document.getElementById("gc-visitor-count");
   var retryTimes = 0;
@@ -135,7 +187,6 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
         append: "#gc-visitor-count",
         type: "text"
       });
-      // 兜底：若 2 秒后仍显示占位符，尝试直接请求公开 counter 接口
       setTimeout(function () {
         if (visitorCountEl && (visitorCountEl.textContent.trim() === "--" || visitorCountEl.textContent.trim() === "")) {
           fetch("https://dehuibian.goatcounter.com/counter/%2F.json")
