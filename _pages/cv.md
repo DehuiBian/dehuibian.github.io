@@ -46,7 +46,7 @@ redirect_from:
 * **Editorial Board Member**  
   *Sustainable Water Resources Management* (IF: 2.1), *Water Practice & Technology* (IF: 1.8), *Global Environmental Change Advances*, *Discover Water*
 * **Peer Reviewer** for 15 journals (including 10 CAS Q1 journals) such as *The Innovation* (IF: 25.7), *Sustainable Cities and Society* (IF: 12.0), *Environmental Impact Assessment Review* (IF: 11.2), *Journal of Cleaner Production* (IF: 10.0), *Journal of Environmental Management* (IF: 8.5), etc.  
-  *Total reviews: 100+*
+  *Total reviews: 100+ (As of December 19, 2026)*
 
   <p align="center">
     <img src="/images/reviewer.png" alt="Reviewer Statistics" style="max-width: 100%; height: auto;">
