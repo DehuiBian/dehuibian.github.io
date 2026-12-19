@@ -9,24 +9,31 @@ title: "About Me"
         async src="//gc.zgo.at/count.js"></script>
 
 <style>
-/* 让 About Me 标题行变成左右两端对齐的弹性布局 */
-.page__title-row {
+/* 标题行相对定位容器 */
+.about-title-wrapper {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
   flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  min-height: 2.2rem;
 }
-.page__title-left {
+/* 左侧：About Me + 小红心 */
+.about-left-group {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
 }
-.page__title-row h1,
-.page__title-row .page__title {
-  margin: 0 !important;
-  padding: 0 !important;
+/* 右侧：Total Visits */
+.about-right-group {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
 }
+
+/* 访客统计胶囊 */
 .gc-visit-widget {
   display: inline-flex;
   align-items: center;
@@ -38,7 +45,10 @@ title: "About Me"
   font-size: 0.85rem;
   color: #555;
   box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  white-space: nowrap;
 }
+
+/* 小红心胶囊 */
 .heart-widget {
   display: inline-flex;
   align-items: center;
@@ -52,6 +62,7 @@ title: "About Me"
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   font-size: 0.85rem;
   color: #be123c;
+  white-space: nowrap;
 }
 .heart-widget:hover {
   background: #ffe4e6;
@@ -79,16 +90,16 @@ title: "About Me"
 }
 </style>
 
-<!-- 隐藏的组件定义，稍后由 JS 挂载到 About Me 标题行 -->
-<div style="display:none;">
+<!-- 顶部占位组件：页面加载时会被 JS 精确贴合到 About Me 标题行 -->
+<div id="about-stats-bar" class="about-title-wrapper" style="display:none;">
   <span id="heart-widget" class="heart-widget" title="Send a little red heart">
     <span class="heart-icon">❤️</span>
-    <span id="heart-count" class="heart-count">--</span>
+    <span id="heart-count" class="heart-count">0</span>
   </span>
 
   <div class="gc-visit-widget">
     <span>👀 Total Visits:</span>
-    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
+    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">0</span>
   </div>
 </div>
 
@@ -133,95 +144,103 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
 
 <script>
 (function () {
-  // ========== 0. 将组件挂载到 About Me 标题行 ==========
-  function mountTitleRow() {
+  // ========== 0. 安全挂载到 About Me 标题行 ==========
+  function mountStatsToTitle() {
     var titleEl = document.querySelector(".page__title") || document.querySelector("h1.page__title") || document.querySelector("h1");
-    var heartEl = document.getElementById("heart-widget");
-    var visitEl = document.querySelector(".gc-visit-widget");
+    var statsBar = document.getElementById("about-stats-bar");
+    if (!titleEl || !statsBar) return false;
+    if (titleEl.dataset.statsMounted === "1") return true;
 
-    if (!titleEl || !heartEl || !visitEl) return false;
-    if (titleEl.dataset.gcMounted === "1") return true;
+    var titleParent = titleEl.parentNode;
+    var wrapper = document.createElement("div");
+    wrapper.className = "about-title-wrapper";
 
-    // 创建左右容器包裹标题行
-    var row = document.createElement("div");
-    row.className = "page__title-row";
+    var leftGroup = document.createElement("div");
+    leftGroup.className = "about-left-group";
 
-    var left = document.createElement("div");
-    left.className = "page__title-left";
+    var rightGroup = document.createElement("div");
+    rightGroup.className = "about-right-group";
 
-    var right = document.createElement("div");
-    right.className = "page__title-right";
+    // 插入 wrapper 并移动标题
+    titleParent.insertBefore(wrapper, titleEl);
+    leftGroup.appendChild(titleEl);
 
-    // 插入 DOM
-    titleEl.parentNode.insertBefore(row, titleEl);
-    left.appendChild(titleEl);
-    left.appendChild(heartEl);
-    right.appendChild(visitEl);
+    // 移动小红心到左侧紧挨标题
+    var heartWidget = document.getElementById("heart-widget");
+    if (heartWidget) {
+      leftGroup.appendChild(heartWidget); // appendChild 会自动从原父节点移走，无需手动 remove
+    }
 
-    // 取消隐藏
-    heartEl.parentNode.style.display = "";
-    heartEl.parentNode.remove();
-    row.appendChild(left);
-    row.appendChild(right);
+    // 移动 Total Visits 到右侧
+    var visitWidget = statsBar.querySelector(".gc-visit-widget");
+    if (visitWidget) {
+      rightGroup.appendChild(visitWidget);
+    }
 
-    titleEl.dataset.gcMounted = "1";
+    wrapper.appendChild(leftGroup);
+    wrapper.appendChild(rightGroup);
+
+    // 此时隐藏容器已空，移除它
+    if (statsBar && statsBar.parentNode) {
+      statsBar.parentNode.removeChild(statsBar);
+    }
+
+    titleEl.dataset.statsMounted = "1";
     return true;
   }
 
-  if (!mountTitleRow()) {
-    var mountRetry = 0;
-    var mountTimer = setInterval(function () {
-      if (mountTitleRow() || ++mountRetry > 30) {
-        clearInterval(mountTimer);
+  if (!mountStatsToTitle()) {
+    var retry = 0;
+    var timer = setInterval(function () {
+      if (mountStatsToTitle() || ++retry > 40) {
+        clearInterval(timer);
       }
     }, 100);
   }
 
-  // ========== 1. 渲染总访问量 ==========
+  // ========== 1. 获取总访问量 ==========
   var visitorCountEl = document.getElementById("gc-visitor-count");
-  var retryTimes = 0;
 
-  function renderVisitorCount() {
-    if (window.goatcounter && typeof window.goatcounter.visit_count === "function") {
-      window.goatcounter.visit_count({
-        append: "#gc-visitor-count",
-        type: "text"
-      });
-      setTimeout(function () {
-        if (visitorCountEl && (visitorCountEl.textContent.trim() === "--" || visitorCountEl.textContent.trim() === "")) {
-          fetch("https://dehuibian.goatcounter.com/counter/%2F.json")
-            .then(function (res) { return res.json(); })
-            .then(function (data) {
-              var c = data.count !== undefined ? data.count : 0;
-              visitorCountEl.textContent = c;
-            })
-            .catch(function () {
-              visitorCountEl.textContent = "0";
-            });
+  function updateVisitorCount() {
+    if (!visitorCountEl) return;
+    fetch("https://dehuibian.goatcounter.com/counter/%2F.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var count = 0;
+        if (typeof data.count === "number") count = data.count;
+        else if (typeof data.count_unique === "number") count = data.count_unique;
+        visitorCountEl.textContent = count;
+      })
+      .catch(function () {
+        // 接口尚未有数据或缓存，保持数字显示，不显示 --
+        if (visitorCountEl.textContent.trim() === "--" || visitorCountEl.textContent.trim() === "") {
+          visitorCountEl.textContent = "0";
         }
-      }, 2000);
-    } else if (retryTimes < 30) {
-      retryTimes++;
-      setTimeout(renderVisitorCount, 200);
-    } else {
-      visitorCountEl.textContent = "0";
-    }
+      });
   }
-  renderVisitorCount();
+  updateVisitorCount();
+  setTimeout(updateVisitorCount, 3000);
+  setTimeout(updateVisitorCount, 8000);
 
-  // ========== 2. 小红心功能 ==========
+  // ========== 2. 小红心点赞逻辑 ==========
   var heartWidget = document.getElementById("heart-widget");
   var heartCountEl = document.getElementById("heart-count");
   var HEART_PATH = "heart";
 
-  function fetchHeartCount() {
+  function updateHeartCount() {
+    if (!heartCountEl) return;
     fetch("https://dehuibian.goatcounter.com/counter/" + encodeURIComponent(HEART_PATH) + ".json")
       .then(function (res) {
-        if (!res.ok) throw new Error("not found");
+        if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
       .then(function (data) {
-        var count = data.count !== undefined ? data.count : (data.count_unique !== undefined ? data.count_unique : 0);
+        var count = 0;
+        if (typeof data.count === "number") count = data.count;
+        else if (typeof data.count_unique === "number") count = data.count_unique;
         heartCountEl.textContent = count;
       })
       .catch(function () {
@@ -244,7 +263,8 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
   }
 
   if (heartWidget) {
-    fetchHeartCount();
+    updateHeartCount();
+    setTimeout(updateHeartCount, 3000);
 
     if (localStorage.getItem("heart_clicked") === "1") {
       heartWidget.style.opacity = "0.75";
@@ -252,9 +272,8 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
     }
 
     heartWidget.addEventListener("click", function () {
-      if (localStorage.getItem("heart_clicked") === "1") {
-        return;
-      }
+      if (localStorage.getItem("heart_clicked") === "1") return;
+
       localStorage.setItem("heart_clicked", "1");
       sendHeart();
 
