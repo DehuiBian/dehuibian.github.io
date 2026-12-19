@@ -9,31 +9,29 @@ title: "About Me"
         async src="//gc.zgo.at/count.js"></script>
 
 <style>
-/* 标题行相对定位容器 */
-.about-title-wrapper {
-  position: relative;
+/* 顶部统计栏：与 About Me 标题同行 */
+.about-stats-top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
-  min-height: 2.2rem;
+  margin: -2.6rem 0 1.6rem 0; /* 视觉上对齐到 About Me 标题行 */
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 10;
 }
-/* 左侧：About Me + 小红心 */
-.about-left-group {
+.about-stats-left {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
+  margin-left: 9.5rem; /* 视觉上紧挨 About Me 标题右侧；如换行可删掉 */
 }
-/* 右侧：Total Visits */
-.about-right-group {
+.about-stats-right {
   display: inline-flex;
   align-items: center;
   margin-left: auto;
 }
 
-/* 访客统计胶囊 */
 .gc-visit-widget {
   display: inline-flex;
   align-items: center;
@@ -48,7 +46,6 @@ title: "About Me"
   white-space: nowrap;
 }
 
-/* 小红心胶囊 */
 .heart-widget {
   display: inline-flex;
   align-items: center;
@@ -90,16 +87,20 @@ title: "About Me"
 }
 </style>
 
-<!-- 顶部占位组件：页面加载时会被 JS 精确贴合到 About Me 标题行 -->
-<div id="about-stats-bar" class="about-title-wrapper" style="display:none;">
-  <span id="heart-widget" class="heart-widget" title="Send a little red heart">
-    <span class="heart-icon">❤️</span>
-    <span id="heart-count" class="heart-count">0</span>
-  </span>
+<!-- 顶部统计栏（直接可见，不隐藏、不搬运） -->
+<div class="about-stats-top">
+  <div class="about-stats-left">
+    <span id="heart-widget" class="heart-widget" title="Send a little red heart">
+      <span class="heart-icon">❤️</span>
+      <span id="heart-count" class="heart-count">0</span>
+    </span>
+  </div>
 
-  <div class="gc-visit-widget">
-    <span>👀 Total Visits:</span>
-    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">0</span>
+  <div class="about-stats-right">
+    <div class="gc-visit-widget">
+      <span>👀 Total Visits:</span>
+      <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">0</span>
+    </div>
   </div>
 </div>
 
@@ -144,65 +145,15 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
 
 <script>
 (function () {
-  // ========== 0. 安全挂载到 About Me 标题行 ==========
-  function mountStatsToTitle() {
-    var titleEl = document.querySelector(".page__title") || document.querySelector("h1.page__title") || document.querySelector("h1");
-    var statsBar = document.getElementById("about-stats-bar");
-    if (!titleEl || !statsBar) return false;
-    if (titleEl.dataset.statsMounted === "1") return true;
-
-    var titleParent = titleEl.parentNode;
-    var wrapper = document.createElement("div");
-    wrapper.className = "about-title-wrapper";
-
-    var leftGroup = document.createElement("div");
-    leftGroup.className = "about-left-group";
-
-    var rightGroup = document.createElement("div");
-    rightGroup.className = "about-right-group";
-
-    // 插入 wrapper 并移动标题
-    titleParent.insertBefore(wrapper, titleEl);
-    leftGroup.appendChild(titleEl);
-
-    // 移动小红心到左侧紧挨标题
-    var heartWidget = document.getElementById("heart-widget");
-    if (heartWidget) {
-      leftGroup.appendChild(heartWidget); // appendChild 会自动从原父节点移走，无需手动 remove
-    }
-
-    // 移动 Total Visits 到右侧
-    var visitWidget = statsBar.querySelector(".gc-visit-widget");
-    if (visitWidget) {
-      rightGroup.appendChild(visitWidget);
-    }
-
-    wrapper.appendChild(leftGroup);
-    wrapper.appendChild(rightGroup);
-
-    // 此时隐藏容器已空，移除它
-    if (statsBar && statsBar.parentNode) {
-      statsBar.parentNode.removeChild(statsBar);
-    }
-
-    titleEl.dataset.statsMounted = "1";
-    return true;
-  }
-
-  if (!mountStatsToTitle()) {
-    var retry = 0;
-    var timer = setInterval(function () {
-      if (mountStatsToTitle() || ++retry > 40) {
-        clearInterval(timer);
-      }
-    }, 100);
-  }
-
   // ========== 1. 获取总访问量 ==========
   var visitorCountEl = document.getElementById("gc-visitor-count");
 
-  function updateVisitorCount() {
+  function setVisitorCount(val) {
     if (!visitorCountEl) return;
+    visitorCountEl.textContent = (typeof val === "number" && !isNaN(val)) ? val : 0;
+  }
+
+  function fetchVisitorCount() {
     fetch("https://dehuibian.goatcounter.com/counter/%2F.json")
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -210,28 +161,41 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
       })
       .then(function (data) {
         var count = 0;
-        if (typeof data.count === "number") count = data.count;
-        else if (typeof data.count_unique === "number") count = data.count_unique;
-        visitorCountEl.textContent = count;
+        if (data && typeof data.count === "number") count = data.count;
+        else if (data && typeof data.count_unique === "number") count = data.count_unique;
+        setVisitorCount(count);
       })
       .catch(function () {
-        // 接口尚未有数据或缓存，保持数字显示，不显示 --
-        if (visitorCountEl.textContent.trim() === "--" || visitorCountEl.textContent.trim() === "") {
-          visitorCountEl.textContent = "0";
+        // 兜底：尝试官方 visit_count（如果加载了 count.js）
+        if (window.goatcounter && typeof window.goatcounter.visit_count === "function") {
+          try {
+            window.goatcounter.visit_count({
+              append: "#gc-visitor-count",
+              type: "text"
+            });
+          } catch (e) {
+            setVisitorCount(0);
+          }
+        } else {
+          setVisitorCount(0);
         }
       });
   }
-  updateVisitorCount();
-  setTimeout(updateVisitorCount, 3000);
-  setTimeout(updateVisitorCount, 8000);
+  fetchVisitorCount();
+  setTimeout(fetchVisitorCount, 3000);
+  setTimeout(fetchVisitorCount, 8000);
 
-  // ========== 2. 小红心点赞逻辑 ==========
+  // ========== 2. 小红心功能 ==========
   var heartWidget = document.getElementById("heart-widget");
   var heartCountEl = document.getElementById("heart-count");
   var HEART_PATH = "heart";
 
-  function updateHeartCount() {
+  function setHeartCount(val) {
     if (!heartCountEl) return;
+    heartCountEl.textContent = (typeof val === "number" && !isNaN(val)) ? val : 0;
+  }
+
+  function fetchHeartCount() {
     fetch("https://dehuibian.goatcounter.com/counter/" + encodeURIComponent(HEART_PATH) + ".json")
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -239,14 +203,14 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
       })
       .then(function (data) {
         var count = 0;
-        if (typeof data.count === "number") count = data.count;
-        else if (typeof data.count_unique === "number") count = data.count_unique;
-        heartCountEl.textContent = count;
+        if (data && typeof data.count === "number") count = data.count;
+        else if (data && typeof data.count_unique === "number") count = data.count_unique;
+        setHeartCount(count);
       })
       .catch(function () {
         var localBase = parseInt(localStorage.getItem("heart_base_count") || "0", 10);
         var clicked = localStorage.getItem("heart_clicked") === "1";
-        heartCountEl.textContent = localBase + (clicked ? 1 : 0);
+        setHeartCount(localBase + (clicked ? 1 : 0));
       });
   }
 
@@ -263,8 +227,8 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
   }
 
   if (heartWidget) {
-    updateHeartCount();
-    setTimeout(updateHeartCount, 3000);
+    fetchHeartCount();
+    setTimeout(fetchHeartCount, 3000);
 
     if (localStorage.getItem("heart_clicked") === "1") {
       heartWidget.style.opacity = "0.75";
@@ -279,7 +243,7 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
 
       var current = parseInt(heartCountEl.textContent, 10);
       if (isNaN(current)) current = 0;
-      heartCountEl.textContent = current + 1;
+      setHeartCount(current + 1);
 
       heartWidget.style.opacity = "0.75";
       heartWidget.title = "Thank you for the heart! ❤️";
