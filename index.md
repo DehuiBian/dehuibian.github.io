@@ -4,6 +4,45 @@ author_profile: true
 title: "About Me"
 ---
 
+<!-- GoatCounter 追踪脚本 -->
+<script data-goatcounter="https://dehuibian.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+<!-- 靠右显示的访客统计 -->
+<div style="display: flex; justify-content: flex-end; margin: -2.2rem 0 1.5rem 0;">
+  <div style="
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: #555;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  ">
+    <span>👀 总访问</span>
+    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  function renderVisitorCount() {
+    if (window.goatcounter && typeof window.goatcounter.visit_count === "function") {
+      window.goatcounter.visit_count({
+        append: "#gc-visitor-count",
+        type: "text"
+      });
+    } else {
+      setTimeout(renderVisitorCount, 150);
+    }
+  }
+  renderVisitorCount();
+})();
+</script>
+
 Hi there! My name is **Dehui Bian**. Dehui is my given name, Bian is my family name.
 
 My research interests focus on the integration of **water resources management**, **hydrology**, **flood risk analysis**, **wetland ecosystems**, and **hydrological modelling** to address water-related challenges.
