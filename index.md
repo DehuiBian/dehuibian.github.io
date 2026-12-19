@@ -8,27 +8,28 @@ title: "About Me"
 <script data-goatcounter="https://dehuibian.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
-<!-- 顶部：靠右的英文访客统计 -->
-<div style="display: flex; justify-content: flex-end; margin: -2.5rem 0 1.5rem 0;">
-  <div style="
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.75rem;
-    background: #f8f9fa;
-    border: 1px solid #e5e7eb;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    color: #555;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-  ">
-    <span>👀 Total Visits:</span>
-    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
-  </div>
-</div>
-
-<!-- 小红心组件样式 -->
+<!-- 小红心与访客统计组件样式 -->
 <style>
+.gc-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+  margin: -2.5rem 0 1.5rem 0;
+  flex-wrap: wrap;
+}
+.gc-visit-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  background: #f8f9fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #555;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
 .heart-widget {
   display: inline-flex;
   align-items: center;
@@ -40,7 +41,7 @@ title: "About Me"
   cursor: pointer;
   user-select: none;
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: #be123c;
 }
 .heart-widget:hover {
@@ -50,7 +51,7 @@ title: "About Me"
 }
 .heart-icon {
   display: inline-block;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   line-height: 1;
   transition: transform 0.2s ease;
   transform-origin: center;
@@ -69,15 +70,21 @@ title: "About Me"
 }
 </style>
 
-Hi there! My name is **Dehui Bian**. Dehui is my given name, Bian is my family name.
+<!-- 顶部右侧：About Me 标题行紧邻的访客统计与小红心 -->
+<div class="gc-top-bar">
+  <div class="gc-visit-widget">
+    <span>👀 Total Visits:</span>
+    <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
+  </div>
 
-<!-- 小红心点赞组件 -->
-<div style="margin: 1.2rem 0 1.5rem 0;">
   <span id="heart-widget" class="heart-widget" title="Send a little red heart">
     <span class="heart-icon">❤️</span>
     <span id="heart-count" class="heart-count">--</span>
   </span>
 </div>
+
+<!-- 正文开始 -->
+Hi there! My name is **Dehui Bian**. Dehui is my given name, Bian is my family name.
 
 My research interests focus on the integration of **water resources management**, **hydrology**, **flood risk analysis**, **wetland ecosystems**, and **hydrological modelling** to address water-related challenges.
 
@@ -128,9 +135,9 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
         append: "#gc-visitor-count",
         type: "text"
       });
-      // 若 2 秒后仍是 --，则尝试直接读取首页接口兜底
+      // 兜底：若 2 秒后仍显示占位符，尝试直接请求公开 counter 接口
       setTimeout(function () {
-        if (visitorCountEl && visitorCountEl.textContent.trim() === "--") {
+        if (visitorCountEl && (visitorCountEl.textContent.trim() === "--" || visitorCountEl.textContent.trim() === "")) {
           fetch("https://dehuibian.goatcounter.com/counter/%2F.json")
             .then(function (res) { return res.json(); })
             .then(function (data) {
@@ -167,7 +174,6 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
         heartCountEl.textContent = count;
       })
       .catch(function () {
-        // 若尚未有点赞记录或接口无数据，显示本地记录（默认 0）
         var localBase = parseInt(localStorage.getItem("heart_base_count") || "0", 10);
         var clicked = localStorage.getItem("heart_clicked") === "1";
         heartCountEl.textContent = localBase + (clicked ? 1 : 0);
@@ -189,7 +195,6 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
   if (heartWidget) {
     fetchHeartCount();
 
-    // 如果之前已经点过，显示已点亮状态
     if (localStorage.getItem("heart_clicked") === "1") {
       heartWidget.style.opacity = "0.75";
       heartWidget.title = "You already sent a heart ❤️";
