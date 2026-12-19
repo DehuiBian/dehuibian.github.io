@@ -111,7 +111,7 @@ title: "About Me"
 
   <div class="about-stats-right">
     <div class="gc-visit-widget">
-      <span>👀 Total Visits:</span>
+      <span>Total Visits:</span>
       <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">0</span>
     </div>
   </div>
