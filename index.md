@@ -8,13 +8,13 @@ title: "About Me"
 <script data-goatcounter="https://dehuibian.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
-<!-- 靠右显示的访客统计 -->
-<div style="display: flex; justify-content: flex-end; margin: -2.2rem 0 1.5rem 0;">
+<!-- 位于 About Me 标题行最右侧的英文访客统计 -->
+<div style="display: flex; justify-content: flex-end; margin: -2.5rem 0 1.5rem 0;">
   <div style="
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.35rem 0.75rem;
+    padding: 0.3rem 0.75rem;
     background: #f8f9fa;
     border: 1px solid #e5e7eb;
     border-radius: 999px;
@@ -22,7 +22,7 @@ title: "About Me"
     color: #555;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   ">
-    <span>👀 总访问</span>
+    <span>👀 Total Visits:</span>
     <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
   </div>
 </div>
