@@ -4,18 +4,18 @@ author_profile: true
 title: "About Me"
 ---
 
-<!-- GoatCounter 追踪脚本 -->
+<!-- GoatCounter 后台统计（保留） -->
 <script data-goatcounter="https://dehuibian.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
 <style>
-/* 顶部统计栏：与 About Me 标题同行 */
+/* 顶部标题同行栏 */
 .about-stats-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  margin: -2.6rem 0 1.6rem 0; /* 视觉上对齐到 About Me 标题行 */
+  margin: -2.6rem 0 1.6rem 0;
   flex-wrap: wrap;
   position: relative;
   z-index: 10;
@@ -24,7 +24,7 @@ title: "About Me"
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-left: 9.5rem; /* 视觉上紧挨 About Me 标题右侧；如换行可删掉 */
+  margin-left: 9.5rem; /* 紧贴 About Me 标题右侧 */
 }
 .about-stats-right {
   display: inline-flex;
@@ -56,7 +56,7 @@ title: "About Me"
   border-radius: 999px;
   cursor: pointer;
   user-select: none;
-  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
   font-size: 0.85rem;
   color: #be123c;
   white-space: nowrap;
@@ -66,18 +66,26 @@ title: "About Me"
   border-color: #fda4af;
   box-shadow: 0 2px 6px rgba(244, 63, 94, 0.15);
 }
+.heart-widget:active {
+  transform: scale(0.96);
+}
 .heart-icon {
   display: inline-block;
   font-size: 1.1rem;
   line-height: 1;
-  transition: transform 0.2s ease;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   transform-origin: center;
 }
 .heart-widget:hover .heart-icon {
   transform: scale(1.35);
 }
-.heart-widget:active .heart-icon {
+.heart-widget.liked .heart-icon {
   transform: scale(1.15);
+  animation: heartPop 0.35s ease;
+}
+.heart-widget.liked {
+  background: #ffe4e6;
+  border-color: #fb7185;
 }
 .heart-count {
   font-weight: 700;
@@ -85,13 +93,20 @@ title: "About Me"
   min-width: 1.2em;
   text-align: left;
 }
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.55); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1.15); }
+}
 </style>
 
-<!-- 顶部统计栏（直接可见，不隐藏、不搬运） -->
+<!-- 顶部统计栏（直接渲染，不会丢失） -->
 <div class="about-stats-top">
   <div class="about-stats-left">
     <span id="heart-widget" class="heart-widget" title="Send a little red heart">
-      <span class="heart-icon">❤️</span>
+      <span id="heart-icon" class="heart-icon">🤍</span>
       <span id="heart-count" class="heart-count">0</span>
     </span>
   </div>
@@ -145,108 +160,132 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
 
 <script>
 (function () {
-  // ========== 1. 获取总访问量 ==========
+  // ============================================================
+  // 配置：使用无延迟公共计数服务 Abacus
+  // 命名空间：dehuibian_github_io
+  // ============================================================
+  var NS = "dehuibian_github_io";
+  var BASE = "https://abacus.jasoncameron.dev";
+
+  // ========== 1. Total Visits 实时逻辑 ==========
   var visitorCountEl = document.getElementById("gc-visitor-count");
+  var VISIT_STORAGE = "dehui_visit_count_v2";
 
-  function setVisitorCount(val) {
+  function setVisitUI(val) {
     if (!visitorCountEl) return;
-    visitorCountEl.textContent = (typeof val === "number" && !isNaN(val)) ? val : 0;
+    var num = (typeof val === "number" && !isNaN(val)) ? val : 0;
+    visitorCountEl.textContent = num;
   }
 
-  function fetchVisitorCount() {
-    fetch("https://dehuibian.goatcounter.com/counter/%2F.json")
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        var count = 0;
-        if (data && typeof data.count === "number") count = data.count;
-        else if (data && typeof data.count_unique === "number") count = data.count_unique;
-        setVisitorCount(count);
-      })
-      .catch(function () {
-        // 兜底：尝试官方 visit_count（如果加载了 count.js）
-        if (window.goatcounter && typeof window.goatcounter.visit_count === "function") {
-          try {
-            window.goatcounter.visit_count({
-              append: "#gc-visitor-count",
-              type: "text"
-            });
-          } catch (e) {
-            setVisitorCount(0);
-          }
-        } else {
-          setVisitorCount(0);
-        }
-      });
-  }
-  fetchVisitorCount();
-  setTimeout(fetchVisitorCount, 3000);
-  setTimeout(fetchVisitorCount, 8000);
+  // 页面打开瞬间：先从本地恢复，避免闪烁
+  var localVisit = parseInt(localStorage.getItem(VISIT_STORAGE) || "0", 10);
+  if (isNaN(localVisit) || localVisit < 0) localVisit = 0;
+  setVisitUI(localVisit);
 
-  // ========== 2. 小红心功能 ==========
+  // 每次页面加载：向 Abacus 请求 +1（实时全网计数）
+  fetch(BASE + "/hit/" + NS + "_visits")
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data && typeof data.value === "number") {
+        localVisit = data.value;
+        localStorage.setItem(VISIT_STORAGE, String(localVisit));
+        setVisitUI(localVisit);
+      }
+    })
+    .catch(function () {
+      // 网络失败：本地乐观 +1 显示，保证即时反馈
+      localVisit += 1;
+      localStorage.setItem(VISIT_STORAGE, String(localVisit));
+      setVisitUI(localVisit);
+    });
+
+  // ========== 2. 小红心实时逻辑 ==========
   var heartWidget = document.getElementById("heart-widget");
+  var heartIcon = document.getElementById("heart-icon");
   var heartCountEl = document.getElementById("heart-count");
-  var HEART_PATH = "heart";
+  var HEART_STORAGE_COUNT = "dehui_heart_count_v2";
+  var HEART_STORAGE_LIKED = "dehui_heart_liked_v2";
 
-  function setHeartCount(val) {
+  function setHeartUI(val) {
     if (!heartCountEl) return;
-    heartCountEl.textContent = (typeof val === "number" && !isNaN(val)) ? val : 0;
+    var num = (typeof val === "number" && !isNaN(val)) ? val : 0;
+    heartCountEl.textContent = num;
   }
 
-  function fetchHeartCount() {
-    fetch("https://dehuibian.goatcounter.com/counter/" + encodeURIComponent(HEART_PATH) + ".json")
-      .then(function (res) {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then(function (data) {
-        var count = 0;
-        if (data && typeof data.count === "number") count = data.count;
-        else if (data && typeof data.count_unique === "number") count = data.count_unique;
-        setHeartCount(count);
-      })
-      .catch(function () {
-        var localBase = parseInt(localStorage.getItem("heart_base_count") || "0", 10);
-        var clicked = localStorage.getItem("heart_clicked") === "1";
-        setHeartCount(localBase + (clicked ? 1 : 0));
-      });
+  function markLikedUI() {
+    if (!heartWidget || !heartIcon) return;
+    heartWidget.classList.add("liked");
+    heartIcon.textContent = "❤️";
+    heartWidget.title = "Thank you for the heart! ❤️";
   }
 
-  function sendHeart() {
-    if (window.goatcounter && typeof window.goatcounter.count === "function") {
-      window.goatcounter.count({
-        path: HEART_PATH,
-        title: "Heart",
-        event: true
-      });
-    } else {
-      setTimeout(sendHeart, 200);
-    }
-  }
+  var localHeart = parseInt(localStorage.getItem(HEART_STORAGE_COUNT) || "0", 10);
+  if (isNaN(localHeart) || localHeart < 0) localHeart = 0;
+  var liked = localStorage.getItem(HEART_STORAGE_LIKED) === "1";
 
+  // 初始化 UI
+  setHeartUI(localHeart);
+  if (liked) markLikedUI();
+
+  // 拉取当前红心数（不自动 +1）
+  fetch(BASE + "/get/" + NS + "_hearts")
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (data && typeof data.value === "number") {
+        localHeart = data.value;
+        localStorage.setItem(HEART_STORAGE_COUNT, String(localHeart));
+        setHeartUI(localHeart);
+      }
+    })
+    .catch(function () {
+      setHeartUI(localHeart);
+    });
+
+  // 点击红心：立即响应 + 全网 +1
   if (heartWidget) {
-    fetchHeartCount();
-    setTimeout(fetchHeartCount, 3000);
-
-    if (localStorage.getItem("heart_clicked") === "1") {
-      heartWidget.style.opacity = "0.75";
-      heartWidget.title = "You already sent a heart ❤️";
-    }
-
     heartWidget.addEventListener("click", function () {
-      if (localStorage.getItem("heart_clicked") === "1") return;
+      // 已经点过：仅播放弹跳动画，不重复计数
+      if (localStorage.getItem(HEART_STORAGE_LIKED) === "1") {
+        heartWidget.classList.remove("liked");
+        void heartWidget.offsetWidth;
+        heartWidget.classList.add("liked");
+        return;
+      }
 
-      localStorage.setItem("heart_clicked", "1");
-      sendHeart();
+      // 立即本地反馈：心变红、数字+1、弹跳动画
+      localHeart += 1;
+      localStorage.setItem(HEART_STORAGE_COUNT, String(localHeart));
+      localStorage.setItem(HEART_STORAGE_LIKED, "1");
+      setHeartUI(localHeart);
+      markLikedUI();
 
-      var current = parseInt(heartCountEl.textContent, 10);
-      if (isNaN(current)) current = 0;
-      setHeartCount(current + 1);
+      heartWidget.classList.remove("liked");
+      void heartWidget.offsetWidth;
+      heartWidget.classList.add("liked");
 
-      heartWidget.style.opacity = "0.75";
-      heartWidget.title = "Thank you for the heart! ❤️";
+      // 异步向全网真实 +1（无延迟接口）
+      fetch(BASE + "/hit/" + NS + "_hearts")
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          if (data && typeof data.value === "number") {
+            localHeart = data.value;
+            localStorage.setItem(HEART_STORAGE_COUNT, String(localHeart));
+            setHeartUI(localHeart);
+          }
+        })
+        .catch(function () {
+          // 失败也保留本地 +1
+          setHeartUI(localHeart);
+        });
+
+      // 同时保留 GoatCounter 事件上报，用于后台统计明细
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: "heart",
+          title: "Heart",
+          event: true
+        });
+      }
     });
   }
 })();
