@@ -8,7 +8,7 @@ title: "About Me"
 <script data-goatcounter="https://dehuibian.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 
-<!-- 位于 About Me 标题行最右侧的英文访客统计 -->
+<!-- 顶部：靠右的英文访客统计 -->
 <div style="display: flex; justify-content: flex-end; margin: -2.5rem 0 1.5rem 0;">
   <div style="
     display: inline-flex;
@@ -22,28 +22,62 @@ title: "About Me"
     color: #555;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   ">
-    <span>Total Visits:</span>
+    <span>👀 Total Visits:</span>
     <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
   </div>
 </div>
 
-<script>
-(function () {
-  function renderVisitorCount() {
-    if (window.goatcounter && typeof window.goatcounter.visit_count === "function") {
-      window.goatcounter.visit_count({
-        append: "#gc-visitor-count",
-        type: "text"
-      });
-    } else {
-      setTimeout(renderVisitorCount, 150);
-    }
-  }
-  renderVisitorCount();
-})();
-</script>
+<!-- 小红心组件样式 -->
+<style>
+.heart-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.8rem;
+  background: #fff5f5;
+  border: 1px solid #fecdd3;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.9rem;
+  color: #be123c;
+}
+.heart-widget:hover {
+  background: #ffe4e6;
+  border-color: #fda4af;
+  box-shadow: 0 2px 6px rgba(244, 63, 94, 0.15);
+}
+.heart-icon {
+  display: inline-block;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+  transform-origin: center;
+}
+.heart-widget:hover .heart-icon {
+  transform: scale(1.35);
+}
+.heart-widget:active .heart-icon {
+  transform: scale(1.15);
+}
+.heart-count {
+  font-weight: 700;
+  color: #9f1239;
+  min-width: 1.2em;
+  text-align: left;
+}
+</style>
 
 Hi there! My name is **Dehui Bian**. Dehui is my given name, Bian is my family name.
+
+<!-- 小红心点赞组件 -->
+<div style="margin: 1.2rem 0 1.5rem 0;">
+  <span id="heart-widget" class="heart-widget" title="Send a little red heart">
+    <span class="heart-icon">❤️</span>
+    <span id="heart-count" class="heart-count">--</span>
+  </span>
+</div>
 
 My research interests focus on the integration of **water resources management**, **hydrology**, **flood risk analysis**, **wetland ecosystems**, and **hydrological modelling** to address water-related challenges.
 
@@ -81,3 +115,100 @@ I am a reasonable person, and I am easy-going. If you are interested in my resea
 <div style="text-align:center; color:#666; margin:3rem 0 2rem; font-size:0.95rem;">
   🟢 Status: Reading Papers, Writing Papers, Waiting for Reviewers' Comments, Applying Fund
 </div>
+
+<script>
+(function () {
+  // ========== 1. 渲染总访问量 ==========
+  var visitorCountEl = document.getElementById("gc-visitor-count");
+  var retryTimes = 0;
+
+  function renderVisitorCount() {
+    if (window.goatcounter && typeof window.goatcounter.visit_count === "function") {
+      window.goatcounter.visit_count({
+        append: "#gc-visitor-count",
+        type: "text"
+      });
+      // 若 2 秒后仍是 --，则尝试直接读取首页接口兜底
+      setTimeout(function () {
+        if (visitorCountEl && visitorCountEl.textContent.trim() === "--") {
+          fetch("https://dehuibian.goatcounter.com/counter/%2F.json")
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+              var c = data.count !== undefined ? data.count : 0;
+              visitorCountEl.textContent = c;
+            })
+            .catch(function () {
+              visitorCountEl.textContent = "0";
+            });
+        }
+      }, 2000);
+    } else if (retryTimes < 30) {
+      retryTimes++;
+      setTimeout(renderVisitorCount, 200);
+    } else {
+      visitorCountEl.textContent = "0";
+    }
+  }
+  renderVisitorCount();
+
+  // ========== 2. 小红心功能 ==========
+  var heartWidget = document.getElementById("heart-widget");
+  var heartCountEl = document.getElementById("heart-count");
+  var HEART_PATH = "heart";
+
+  function fetchHeartCount() {
+    fetch("https://dehuibian.goatcounter.com/counter/" + encodeURIComponent(HEART_PATH) + ".json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("not found");
+        return res.json();
+      })
+      .then(function (data) {
+        var count = data.count !== undefined ? data.count : (data.count_unique !== undefined ? data.count_unique : 0);
+        heartCountEl.textContent = count;
+      })
+      .catch(function () {
+        // 若尚未有点赞记录或接口无数据，显示本地记录（默认 0）
+        var localBase = parseInt(localStorage.getItem("heart_base_count") || "0", 10);
+        var clicked = localStorage.getItem("heart_clicked") === "1";
+        heartCountEl.textContent = localBase + (clicked ? 1 : 0);
+      });
+  }
+
+  function sendHeart() {
+    if (window.goatcounter && typeof window.goatcounter.count === "function") {
+      window.goatcounter.count({
+        path: HEART_PATH,
+        title: "Heart",
+        event: true
+      });
+    } else {
+      setTimeout(sendHeart, 200);
+    }
+  }
+
+  if (heartWidget) {
+    fetchHeartCount();
+
+    // 如果之前已经点过，显示已点亮状态
+    if (localStorage.getItem("heart_clicked") === "1") {
+      heartWidget.style.opacity = "0.75";
+      heartWidget.title = "You already sent a heart ❤️";
+    }
+
+    heartWidget.addEventListener("click", function () {
+      if (localStorage.getItem("heart_clicked") === "1") {
+        return;
+      }
+      localStorage.setItem("heart_clicked", "1");
+      sendHeart();
+
+      var current = parseInt(heartCountEl.textContent, 10);
+      if (isNaN(current)) current = 0;
+      heartCountEl.textContent = current + 1;
+
+      heartWidget.style.opacity = "0.75";
+      heartWidget.title = "Thank you for the heart! ❤️";
+    });
+  }
+})();
+</script>
