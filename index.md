@@ -22,7 +22,7 @@ title: "About Me"
     color: #555;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   ">
-    <span>👀 Total Visits:</span>
+    <span>Total Visits:</span>
     <span id="gc-visitor-count" style="font-weight: 700; color: #2c3e50;">--</span>
   </div>
 </div>
